@@ -27,7 +27,7 @@ ProtectHome=yes
 ProtectSystem=strict
 NoNewPrivileges=yes
 RestrictSUIDSGID=yes
-→ Overall exposure level for pnk-api.service: 4.3 OK 🙂
+→ Overall exposure level for pnk-api.service: 4.3 OK
 drwxr-xr-x root:root /etc/pnk
 -rw-r----- root:pnk-api /etc/pnk/api.env
 -rw-r----- root:deploy /etc/pnk/migracion.env
