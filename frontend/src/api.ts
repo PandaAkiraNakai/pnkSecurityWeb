@@ -50,6 +50,64 @@ export interface Comentario {
   propio: boolean;
 }
 
+/** Comentario propio, para la página Mi cuenta. */
+export interface ComentarioPropio {
+  id: number;
+  restauranteId: number;
+  restaurante: string;
+  texto: string;
+  creado: string;
+}
+
+/** Tarjeta de la página de inicio. */
+export interface RestauranteResumen {
+  id: number;
+  nombre: string;
+  direccion: string | null;
+  foto: string | null;
+  platos: number;
+}
+
+// Pedido: el servidor toma nombre y precio de la carta y calcula subtotales y total;
+// el navegador solo envía qué plato y cuántas unidades.
+export interface ItemPedido {
+  itemId: number;
+  nombre: string;
+  precio: number;
+  cantidad: number;
+  subtotal: number;
+}
+
+/** Pedido abierto (el carrito) del usuario de la sesión en un restaurante. */
+export interface Pedido {
+  id: number | null;
+  restauranteId: number;
+  estado: 'abierto';
+  items: ItemPedido[];
+  total: number;
+}
+
+export interface PedidoEnviado {
+  id: number;
+  restauranteId: number;
+  estado: 'enviado';
+  enviado: string;
+  items: ItemPedido[];
+  total: number;
+}
+
+/** Pedido en el historial de Mi cuenta (abiertos con ítems y enviados). */
+export interface PedidoHistorial {
+  id: number;
+  restauranteId: number;
+  restaurante: string;
+  estado: 'abierto' | 'enviado';
+  creado: string;
+  enviado: string | null;
+  total: number;
+  items: ItemPedido[];
+}
+
 export class ErrorApi extends Error {
   readonly status: number;
   readonly detalles?: unknown;
@@ -116,16 +174,30 @@ export const api = {
   login: (email: string, password: string) => pedir<Usuario>('POST', '/auth/login', { email, password }),
   registro: (datos: { nombre: string; email: string; password: string }) => pedir<Usuario>('POST', '/auth/registro', datos),
   logout: () => pedir<void>('POST', '/auth/logout'),
+  restaurantes: () => pedir<RestauranteResumen[]>('GET', '/restaurantes'),
   restaurante: (id: number) => pedir<Restaurante>('GET', `/restaurantes/${id}`),
   comentarios: (idRestaurante: number) => pedir<Comentario[]>('GET', `/restaurantes/${idRestaurante}/comentarios`),
   comentar: (idRestaurante: number, texto: string) =>
     pedir<Comentario>('POST', `/restaurantes/${idRestaurante}/comentarios`, { texto }),
   editarComentario: (id: number, texto: string) => pedir<Comentario>('PUT', `/comentarios/${id}`, { texto }),
   borrarComentario: (id: number) => pedir<void>('DELETE', `/comentarios/${id}`),
+  misComentarios: () => pedir<ComentarioPropio[]>('GET', '/yo/comentarios'),
+  // Ninguna ruta de pedidos lleva el id del pedido: la API usa siempre el de la sesión
+  pedido: (idRestaurante: number) => pedir<Pedido>('GET', `/restaurantes/${idRestaurante}/pedido`),
+  cambiarCantidad: (idRestaurante: number, itemId: number, cantidad: number) =>
+    pedir<Pedido>('PUT', `/restaurantes/${idRestaurante}/pedido/items/${itemId}`, { cantidad }),
+  vaciarPedido: (idRestaurante: number) => pedir<void>('DELETE', `/restaurantes/${idRestaurante}/pedido`),
+  enviarPedido: (idRestaurante: number) => pedir<PedidoEnviado>('POST', `/restaurantes/${idRestaurante}/pedido/enviar`),
+  misPedidos: () => pedir<PedidoHistorial[]>('GET', '/yo/pedidos'),
 };
 
 export function mensajeDeError(e: unknown): string {
   if (e instanceof ErrorApi) return e.message;
   if (e instanceof Error) return e.message;
   return 'Ocurrió un error inesperado';
+}
+
+/** 401: la sesión no existe o venció. */
+export function esSinSesion(e: unknown): boolean {
+  return e instanceof ErrorApi && e.status === 401;
 }

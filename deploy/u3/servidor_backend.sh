@@ -9,7 +9,8 @@
 # - deploy: dueño de /opt/pnk/releases; solo puede reiniciar pnk-api (regla de sudo exacta).
 # - Base: crea pnk_owner (migraciones) y pnk_app (API) con contraseñas aleatorias generadas aquí;
 #   la conexión exige TLS y verifica el certificado de RDS (verify-full).
-# - Secretos: /etc/pnk/api.env (root:pnk-api 640) y /etc/pnk/migracion.env (root:deploy 640).
+# - Secretos: /etc/pnk/api.env (root:pnk-api 640) y /etc/pnk/migracion.env (root:deploy 640),
+#   con los valores entre comillas (la URL lleva '&' y el despliegue lee el archivo con la shell).
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 : "${BD_HOST:?Falta BD_HOST (endpoint de RDS)}"
@@ -54,16 +55,16 @@ SQL
     -v ON_ERROR_STOP=1 -c "ALTER SCHEMA public OWNER TO pnk_owner; REVOKE CREATE ON SCHEMA public FROM PUBLIC;"
   umask 027
   cat > /etc/pnk/api.env <<EOF
-NODE_ENV=production
-PORT=3000
-HOST=0.0.0.0
-DATABASE_URL=postgres://pnk_app:$APP_PW@$BD_HOST:5432/pnk?$SSL
-JWT_SECRET=$JWT
-COOKIE_SECURE=true
-TRUST_PROXY=1
+NODE_ENV='production'
+PORT='3000'
+HOST='0.0.0.0'
+DATABASE_URL='postgres://pnk_app:$APP_PW@$BD_HOST:5432/pnk?$SSL'
+JWT_SECRET='$JWT'
+COOKIE_SECURE='true'
+TRUST_PROXY='1'
 EOF
   cat > /etc/pnk/migracion.env <<EOF
-DATABASE_URL_MIGRACION=postgres://pnk_owner:$OWNER_PW@$BD_HOST:5432/pnk?$SSL
+DATABASE_URL_MIGRACION='postgres://pnk_owner:$OWNER_PW@$BD_HOST:5432/pnk?$SSL'
 EOF
   chown root:pnk-api /etc/pnk/api.env && chmod 640 /etc/pnk/api.env
   chown root:deploy /etc/pnk/migracion.env && chmod 640 /etc/pnk/migracion.env

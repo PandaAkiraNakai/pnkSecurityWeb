@@ -18,6 +18,15 @@ export function Comentarios({ idRestaurante, usuario, onSesionVencida }: Props) 
   const [enviando, setEnviando] = useState(false);
   const [editandoId, setEditandoId] = useState<number | null>(null);
   const [textoEdicion, setTextoEdicion] = useState('');
+  // Si cambia el usuario, una edición abierta se cierra: ese comentario ya no es suyo. En la
+  // página del restaurante ya se monta con key por usuario, pero así no depende de eso.
+  // (Se ajusta durante el render, como recomienda React, en vez de un efecto que pinta dos veces.)
+  const [usuarioDeLaEdicion, setUsuarioDeLaEdicion] = useState(usuario?.id);
+  if (usuarioDeLaEdicion !== usuario?.id) {
+    setUsuarioDeLaEdicion(usuario?.id);
+    setEditandoId(null);
+    setTextoEdicion('');
+  }
 
   const obtener = useCallback(
     () =>

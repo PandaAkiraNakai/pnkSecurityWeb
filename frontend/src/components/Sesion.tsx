@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api, mensajeDeError, type Usuario } from "../api";
+import { LARGO_CAMPO_PASSWORD, validarLogin } from "../validacion";
 import { Aviso } from "./Aviso";
 import { Registro } from "./Registro";
 
@@ -18,8 +19,9 @@ export function Sesion({ usuario, onCambio }: Props) {
   async function entrar(evento: React.FormEvent) {
     evento.preventDefault();
     setError(null);
-    if (!email.trim() || !password) {
-      setError("Ingresa tu correo y tu contraseña");
+    const problema = validarLogin(email, password);
+    if (problema) {
+      setError(problema);
       return;
     }
     setEnviando(true);
@@ -87,7 +89,7 @@ export function Sesion({ usuario, onCambio }: Props) {
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            maxLength={128}
+            maxLength={LARGO_CAMPO_PASSWORD}
             required
           />
         </label>

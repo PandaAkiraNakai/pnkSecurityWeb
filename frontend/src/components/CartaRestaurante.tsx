@@ -1,8 +1,21 @@
 import type { Restaurante } from '../api';
+import { MAX_CANTIDAD } from '../pedido';
 import { formatearPrecio } from '../validacion';
 import { Imagen } from './Imagen';
 
-export function CartaRestaurante({ restaurante }: { restaurante: Restaurante }) {
+/** Solo llega con sesión iniciada: sin ella la carta no muestra el botón «Agregar». */
+export interface AccionesPedido {
+  cantidadDe: (itemId: number) => number;
+  onAgregar: (itemId: number) => void;
+  deshabilitado: boolean;
+}
+
+interface Props {
+  restaurante: Restaurante;
+  pedido?: AccionesPedido;
+}
+
+export function CartaRestaurante({ restaurante, pedido }: Props) {
   const { id } = restaurante;
   const conItems = restaurante.cartas.filter((c) => c.categorias.some((cat) => cat.items.length > 0));
 
@@ -45,6 +58,14 @@ export function CartaRestaurante({ restaurante }: { restaurante: Restaurante }) 
                         {item.descripcion && <p className="item-descripcion">{item.descripcion}</p>}
                         {item.observaciones && <p className="item-observaciones">{item.observaciones}</p>}
                         {item.tiempo && <p className="item-tiempo">⏱ {item.tiempo}</p>}
+                        {pedido && item.precio != null && (
+                          <BotonAgregar
+                            nombre={item.nombre}
+                            cantidad={pedido.cantidadDe(item.id)}
+                            deshabilitado={pedido.deshabilitado}
+                            onAgregar={() => pedido.onAgregar(item.id)}
+                          />
+                        )}
                       </div>
                     </li>
                   ))}
@@ -54,5 +75,29 @@ export function CartaRestaurante({ restaurante }: { restaurante: Restaurante }) 
         </div>
       ))}
     </section>
+  );
+}
+
+interface PropsBoton {
+  nombre: string;
+  cantidad: number;
+  deshabilitado: boolean;
+  onAgregar: () => void;
+}
+
+function BotonAgregar({ nombre, cantidad, deshabilitado, onAgregar }: PropsBoton) {
+  return (
+    <div className="item-acciones">
+      {cantidad > 0 && <span className="item-en-pedido">En tu pedido: {cantidad}</span>}
+      <button
+        type="button"
+        className="boton boton-chico"
+        onClick={onAgregar}
+        disabled={deshabilitado || cantidad >= MAX_CANTIDAD}
+        aria-label={`Agregar ${nombre} a tu pedido`}
+      >
+        Agregar
+      </button>
+    </div>
   );
 }
