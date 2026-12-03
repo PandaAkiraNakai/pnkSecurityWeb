@@ -170,7 +170,7 @@ const esquemaComentario = z.object({
     .overwrite((t) => t.replace(/\r\n?/g, '\n'))
     .trim()
     .min(1, 'Escribe un comentario')
-    .max(500, 'Máximo 500 caracteres')
+    .max(5000, 'Máximo 500 caracteres')
     .refine((t) => !CONTROL_SALVO_LINEA_Y_TAB.test(t), 'El comentario tiene caracteres de control no permitidos'),
 }).strict();
 
