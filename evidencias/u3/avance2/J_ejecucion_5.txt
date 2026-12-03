@@ -1,0 +1,233 @@
+Started by an SCM change
+Obtained Jenkinsfile from git https://github.com/PandaAkiraNakai/pnkSecurityWeb.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/jenkins/workspace/pnk-u3
+[Pipeline] {
+[Pipeline] {
+Timeout set to expire in 25 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Obtener código)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/pnk-u3/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/PandaAkiraNakai/pnkSecurityWeb.git # timeout=10
+Fetching upstream changes from https://github.com/PandaAkiraNakai/pnkSecurityWeb.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.53.0'
+ > git fetch --tags --force --progress -- https://github.com/PandaAkiraNakai/pnkSecurityWeb.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/u3/avance-2^{commit} # timeout=10
+Checking out Revision 43dea466c5aaea0d853388c225ed8af0b609b057 (refs/remotes/origin/u3/avance-2)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 43dea466c5aaea0d853388c225ed8af0b609b057 # timeout=10
+Commit message: "fix: restaura el máximo de 500 caracteres del comentario (corrige la ejecución fallida)"
+ > git rev-list --no-walk 4899470b6e5c05b1fab098350c93d6690dae3311 # timeout=10
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ git rev-parse HEAD
+[Pipeline] sh
++ git log -1 --format=Commit %H%nAutor  %an%nFecha  %ad%nAsunto %s
+Commit 43dea466c5aaea0d853388c225ed8af0b609b057
+Autor  PandaAkiraNakai
+Fecha  Thu Dec 3 14:41:13 2026 -0300
+Asunto fix: restaura el máximo de 500 caracteres del comentario (corrige la ejecución fallida)
+[Pipeline] stage
+[Pipeline] { (Instalar)
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/backend
+[Pipeline] {
+[Pipeline] sh
++ npm ci --no-audit --no-fund
+
+added 180 packages in 3s
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/frontend
+[Pipeline] {
+[Pipeline] sh
++ npm ci --no-audit --no-fund
+
+added 51 packages in 2s
+[Pipeline] stage
+[Pipeline] { (Probar)
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/backend
+[Pipeline] {
+[Pipeline] sh
++ npm run typecheck
+
+> pnksecurity-api@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
++ npm test
+
+> pnksecurity-api@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /var/lib/jenkins/workspace/pnk-u3/backend
+
+ ✓ test/api.test.ts (59 tests) 3994ms
+   ✓ autenticación (7)
+     ✓ un correo inexistente recibe el mismo mensaje (no revela cuentas) 394ms
+     ✓ bloquea la cuenta tras 5 intentos fallidos (429), incluso con la clave correcta 397ms
+   ✓ registro de cuentas (13)
+     ✓ crea la cuenta (201), guarda solo el hash y deja la sesión iniciada 361ms
+     ✓ la cuenta nueva puede iniciar sesión y comentar 708ms
+     ✓ un correo ya registrado responde 409 y no crea otra cuenta 360ms
+     ✓ limita los registros por IP (429) 705ms
+     ✓ los datos inválidos (400) no consumen intentos del límite 363ms
+
+ Test Files  1 passed (1)
+      Tests  59 passed (59)
+   Start at  17:42:22
+   Duration  5.53s (tests 78%, import 17%, transform 6%)
+
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/frontend
+[Pipeline] {
+[Pipeline] sh
++ npm run lint
+
+> frontend@0.0.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 34ms on 24 files with 116 rules using 2 threads.
++ npm test
+
+> frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /var/lib/jenkins/workspace/pnk-u3/frontend
+
+ ✓ tests/validacion.test.ts (19 tests) 22ms
+ ✓ tests/rutas.test.ts (16 tests) 21ms
+ ✓ tests/pedido.test.ts (6 tests) 11ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  17:42:31
+   Duration  1.58s (transform 41%, import 38%, tests 14%, worker 7%)
+
+    Isolate  3 workers spawned · ~377ms startup each (spawn + environment, per file)
+             at least ~755ms faster with isolate: false — reuses workers across files instead of one per file
+
+[Pipeline] stage
+[Pipeline] { (Construir)
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/frontend
+[Pipeline] {
+[Pipeline] sh
++ npm run build
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.33 kB
+dist/assets/index-CTnQoHX1.css   11.15 kB │ gzip:  2.92 kB
+dist/assets/index-DRD9b1Oy.js   251.41 kB │ gzip: 77.39 kB
+
+✓ built in 265ms
++ echo 43dea466c5aaea0d853388c225ed8af0b609b057
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/backend
+[Pipeline] {
+[Pipeline] sh
++ npm run build
+
+> pnksecurity-api@1.0.0 build
+> tsc -p tsconfig.json
+
+[Pipeline] stage
+[Pipeline] { (Publicar backend)
+[Pipeline] sshagent
+[ssh-agent] Using credentials deploy (Despliegue al backend (usuario deploy))
+$ ssh-agent
+SSH_AUTH_SOCK=/var/lib/jenkins/.ssh/agent/s.W90TFkYWhf.agent.MfoC4w9Wp4
+SSH_AGENT_PID=8803
+Running ssh-add (command line suppressed)
+[ssh-agent] Started.
+[Pipeline] {
+[Pipeline] sh
++ set -eu
++ SSH=ssh -o StrictHostKeyChecking=yes -o BatchMode=yes
++ DESTINO=/opt/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057
++ ssh -o StrictHostKeyChecking=yes -o BatchMode=yes deploy@10.30.1.30 mkdir -p '/opt/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057/db'
++ rsync -r --delete --chmod=D755,F644 -e ssh -o StrictHostKeyChecking=yes -o BatchMode=yes backend/dist backend/package.json backend/package-lock.json deploy@10.30.1.30:/opt/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057/
++ rsync -r --delete --chmod=D755,F644 -e ssh -o StrictHostKeyChecking=yes -o BatchMode=yes db/migraciones deploy@10.30.1.30:/opt/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057/db/
++ ssh -o StrictHostKeyChecking=yes -o BatchMode=yes deploy@10.30.1.30 set -e
+              cd '/opt/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057'
+              echo '43dea466c5aaea0d853388c225ed8af0b609b057' > version.txt
+              npm ci --omit=dev --no-audit --no-fund > /dev/null
+              set -a; . /etc/pnk/migracion.env; set +a
+              MIGRACIONES_DIR='/opt/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057/db/migraciones' node dist/migrar.js
+              ln -sfn '/opt/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057' /opt/pnk/current.nuevo && mv -Tf /opt/pnk/current.nuevo /opt/pnk/current
+              sudo /usr/bin/systemctl restart pnk-api
+              sleep 3
+              sudo /usr/bin/systemctl is-active pnk-api
+              cd /opt/pnk/releases && ls -1t | tail -n +6 | xargs -r rm -rf --
+La base ya estaba al día
+active
+$ ssh-agent -k
+unset SSH_AUTH_SOCK;
+unset SSH_AGENT_PID;
+echo Agent pid 8803 killed;
+[ssh-agent] Stopped.
+[Pipeline] stage
+[Pipeline] { (Publicar frontend)
+[Pipeline] sshagent
+[ssh-agent] Using credentials deploy (Despliegue al frontend (usuario deploy))
+$ ssh-agent
+SSH_AUTH_SOCK=/var/lib/jenkins/.ssh/agent/s.W90TFkYWhf.agent.0a5sKxqUIy
+SSH_AGENT_PID=8835
+Running ssh-add (command line suppressed)
+[ssh-agent] Started.
+[Pipeline] {
+[Pipeline] sh
++ set -eu
++ SSH=ssh -o StrictHostKeyChecking=yes -o BatchMode=yes
++ DESTINO=/var/www/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057
++ ssh -o StrictHostKeyChecking=yes -o BatchMode=yes deploy@10.30.1.20 mkdir -p '/var/www/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057'
++ rsync -r --delete --chmod=D755,F644 -e ssh -o StrictHostKeyChecking=yes -o BatchMode=yes frontend/dist/ deploy@10.30.1.20:/var/www/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057/
++ ssh -o StrictHostKeyChecking=yes -o BatchMode=yes deploy@10.30.1.20 ln -sfn '/var/www/pnk/releases/43dea466c5aaea0d853388c225ed8af0b609b057' /var/www/pnk/current.nuevo && mv -Tf /var/www/pnk/current.nuevo /var/www/pnk/current && cd /var/www/pnk/releases && ls -1t | grep -v '^inicial$' | tail -n +6 | xargs -r rm -rf --
+$ ssh-agent -k
+unset SSH_AUTH_SOCK;
+unset SSH_AGENT_PID;
+echo Agent pid 8835 killed;
+[ssh-agent] Stopped.
+[Pipeline] stage
+[Pipeline] { (Comprobar)
+[Pipeline] sh
++ set -eu
++ curl -fsS http://10.30.1.20/healthz
++ curl -fsS http://10.30.1.20/
++ grep -q <div id="root">
++ curl -fsS --cacert /var/lib/jenkins/pnk-alb.pem https://pnk-alb-1378545871.us-east-1.elb.amazonaws.com/version.txt
++ FRONT_PUB=43dea466c5aaea0d853388c225ed8af0b609b057
++ curl -fsS --cacert /var/lib/jenkins/pnk-alb.pem https://pnk-alb-1378545871.us-east-1.elb.amazonaws.com/api/health
++ sed -E s/.*"version":"([^"]*)".*/\1/
++ API_PUB=43dea466c5aaea0d853388c225ed8af0b609b057
++ echo Construido:         43dea466c5aaea0d853388c225ed8af0b609b057
+Construido:         43dea466c5aaea0d853388c225ed8af0b609b057
++ echo Frontend publicado: 43dea466c5aaea0d853388c225ed8af0b609b057
+Frontend publicado: 43dea466c5aaea0d853388c225ed8af0b609b057
++ echo API publicada:      43dea466c5aaea0d853388c225ed8af0b609b057
+API publicada:      43dea466c5aaea0d853388c225ed8af0b609b057
++ test 43dea466c5aaea0d853388c225ed8af0b609b057 = 43dea466c5aaea0d853388c225ed8af0b609b057
++ test 43dea466c5aaea0d853388c225ed8af0b609b057 = 43dea466c5aaea0d853388c225ed8af0b609b057
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+Versión 43dea466c5aaea0d853388c225ed8af0b609b057 publicada en https://pnk-alb-1378545871.us-east-1.elb.amazonaws.com/
+[Pipeline] End of Pipeline
+Finished: SUCCESS

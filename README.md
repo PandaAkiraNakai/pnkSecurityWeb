@@ -31,7 +31,7 @@ También puedes crear tu propia cuenta con el botón **Crear cuenta** de la cabe
 
 | Carpeta | Qué es |
 | --- | --- |
-| `frontend/` | Interfaz en React: carta del restaurante (`/?id=N`), inicio de sesión y comentarios |
+| `frontend/` | Interfaz en React: inicio, carta del restaurante (`/restaurante/N`), pedido, comentarios y Mi cuenta |
 | `backend/` | API REST en Express: validación, sesión, autorización y acceso a PostgreSQL |
 | `db/migraciones/` | Esquema y datos versionados (`001_…`, `002_…`, `003_…`); se aplican en orden y una sola vez |
 | `db/dev/` | Creación de las cuentas de PostgreSQL para desarrollo |
@@ -63,9 +63,10 @@ Para reiniciar la base desde cero: `docker compose -f compose.u3.yaml down -v`.
 
 | Comando | Qué prueba |
 | --- | --- |
-| `cd backend && npm test` | 37 pruebas de la API sin base de datos: validación, registro, login, bloqueo por intentos, cookie, autorización por dueño y datos que no se exponen |
-| `cd frontend && npm test` | Validación del comentario y del registro, y formato de precios |
+| `cd backend && npm test` | 59 pruebas de la API sin base de datos: validación, registro, login, bloqueo por intentos, cookie, autorización por dueño y datos que no se exponen |
+| `cd frontend && npm test` | 41 pruebas: validación del comentario y del registro, pedido y rutas |
 | `scripts/u3/avance1.sh [URL]` | Recorrido completo contra la API y PostgreSQL reales: rechazos 400, 401, 403 y 415, y persistencia de un comentario |
+| `scripts/u3/avance3.sh [URL]` | Recorrido completo (comentario y pedido) que compara cada código con el esperado; contra AWS: `CURL_CA_BUNDLE=certificado.pem` |
 
 ### Ver la base de datos
 
@@ -84,6 +85,11 @@ para revisar tablas y hacer consultas, en **solo lectura** y accesible solo desd
 | `GET /api/restaurantes/:id` | No | Restaurante con su carta (solo lo visible) |
 | `GET /api/restaurantes/:id/comentarios` | No | Comentarios, sin correos ni ids de usuario |
 | `POST /api/restaurantes/:id/comentarios` | Sí | 201 · 400 si el texto está vacío o pasa de 500 caracteres · 401 |
+| `GET /api/restaurantes` | No | Lista de restaurantes |
+| `GET` · `DELETE /api/restaurantes/:id/pedido` | Sí | Pedido abierto del usuario · 204 al vaciarlo |
+| `PUT /api/restaurantes/:id/pedido/items/:itemId` | Sí | Fija la cantidad (0 a 20) · 400 si llega un precio · 404 si el plato no es de ese restaurante |
+| `POST /api/restaurantes/:id/pedido/enviar` | Sí | Envía el pedido y congela nombre y precio · 400 si está vacío |
+| `GET /api/yo/pedidos` · `GET /api/yo/comentarios` | Sí | Solo los del usuario de la sesión |
 | `PUT` · `DELETE /api/comentarios/:id` | Sí | Solo el autor: 200/204 · 403 para otra persona · 404 |
 
 Los errores siempre llegan como `{"error": "mensaje"}`, sin detalles internos del servidor.
@@ -106,6 +112,25 @@ Los errores siempre llegan como `{"error": "mensaje"}`, sin detalles internos de
 | Restricciones en la base: claves foráneas, `CHECK` de largos, precios y puntuación, correos en minúscula | `db/migraciones/001_esquema_inicial.sql` |
 | React muestra los comentarios como texto (nunca HTML) y no guarda tokens: la sesión la maneja la cookie | `frontend/src/` |
 | Sin secretos en el repositorio: configuración por variables de entorno (`.env.example` sin valores reales) | `backend/.env.example`, `.gitignore` |
+
+## Despliegue en AWS y Jenkins
+
+Sistema: https://pnk-alb-1378545871.us-east-1.elb.amazonaws.com (certificado autofirmado: el navegador
+muestra una advertencia). Detalle y scripts en [`deploy/u3/`](deploy/u3/README.md).
+
+- **Entrada:** balanceador con HTTPS (80 redirige a 443); `/api` va a la EC2 del backend y el resto a la del frontend.
+- **Base:** PostgreSQL en RDS, sin acceso público; 5432 solo desde el backend.
+- **Jenkins:** escucha en `127.0.0.1` y se abre por túnel (`bash deploy/u3/abrir_jenkins.sh`). El
+  [`Jenkinsfile`](Jenkinsfile) obtiene el código, instala, prueba, construye, publica y comprueba que la
+  versión publicada sea el commit construido. Si una prueba falla, no publica.
+
+| Ejecución | Commit | Resultado |
+| --- | --- | --- |
+| #3 | `d9ee9f5` | Exitosa: publica pedidos y páginas nuevas |
+| #4 | `4899470` | Fallida a propósito en Probar; Construir, Publicar y Comprobar omitidas; el sitio siguió en `d9ee9f5` |
+| #5 | `43dea46` | Exitosa: corrección publicada |
+
+Evidencias: `evidencias/u3/avance2/` (Jenkins) y `evidencias/u3/avance3/` (AWS y flujo por HTTPS).
 
 ## Créditos de las fotos
 
