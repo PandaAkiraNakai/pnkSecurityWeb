@@ -1,61 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 960" width="1500" height="960"><defs><marker id="m1d2330" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2330"/></marker><marker id="n1d2330" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1d2330"/></marker><marker id="m5b6474" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6474"/></marker><marker id="n5b6474" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#5b6474"/></marker><marker id="m1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="n1f5fbf" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f5fbf"/></marker><marker id="mc4610a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4610a"/></marker><marker id="nc4610a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#c4610a"/></marker><marker id="m1b7f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f3b"/></marker><marker id="n1b7f3b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1b7f3b"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="nb3261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b3261e"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><text x="30" y="40" font-family="Noto Sans, Arial, sans-serif" font-size="26" fill="#1d2330" text-anchor="start" font-weight="600">Despliegue de PNKSecurity en AWS</text>
-<text x="30" y="66" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#5b6474" text-anchor="start">Región us-east-1 · cada capa solo acepta a la anterior (grupos de seguridad)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 960" width="1500" height="960"><defs><marker id="m1d2330" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2330"/></marker><marker id="n1d2330" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1d2330"/></marker><marker id="m5b6474" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6474"/></marker><marker id="n5b6474" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#5b6474"/></marker><marker id="m1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="n1f5fbf" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f5fbf"/></marker><marker id="mc4610a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4610a"/></marker><marker id="nc4610a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#c4610a"/></marker><marker id="m1b7f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f3b"/></marker><marker id="n1b7f3b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1b7f3b"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="nb3261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b3261e"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><text x="30" y="40" font-family="Noto Sans, Arial, sans-serif" font-size="30.7" fill="#1d2330" text-anchor="start" font-weight="600">Despliegue de PNKSecurity en AWS</text>
+<text x="30" y="66" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#5b6474" text-anchor="start">Región us-east-1 · cada capa solo acepta a la anterior (grupos de seguridad)</text>
 <rect x="250" y="95" width="1225" height="780" rx="10" fill="none" stroke="#1d2330" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="264" y="119" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#1d2330" text-anchor="start" font-weight="600">VPC pnk-vpc · 10.30.0.0/16</text>
+<text x="264" y="119" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#1d2330" text-anchor="start" font-weight="600">VPC pnk-vpc · 10.30.0.0/16</text>
 <rect x="275" y="135" width="760" height="720" rx="10" fill="#f7f8fa" stroke="#5b6474" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="289" y="159" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#5b6474" text-anchor="start" font-weight="600">Subred pública pnk-publica-a · 10.30.1.0/24 (us-east-1a)</text>
+<text x="289" y="159" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#5b6474" text-anchor="start" font-weight="600">Subred pública pnk-publica-a · 10.30.1.0/24 (us-east-1a)</text>
 <rect x="1085" y="330" width="370" height="330" rx="10" fill="#f7f8fa" stroke="#5b6474" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="1099" y="354" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#5b6474" text-anchor="start" font-weight="600">Subredes privadas (sin ruta a Internet)</text>
+<text x="1099" y="354" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#5b6474" text-anchor="start" font-weight="600">Subredes privadas (sin ruta a Internet)</text>
 <rect x="25" y="230" width="175" height="90" rx="8" fill="#e7eefc" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="37" y="254" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Usuario</text>
-<text x="37" y="276.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Navegador</text>
-<text x="37" y="296.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">HTTPS</text>
+<text x="37" y="256" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Usuario</text>
+<text x="37" y="280.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Navegador</text>
+<text x="37" y="301.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">HTTPS</text>
 <rect x="25" y="540" width="175" height="140" rx="8" fill="#f3f4f7" stroke="#5b6474" stroke-width="1.6"/>
-<text x="37" y="564" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Administración</text>
-<text x="37" y="586.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Solo la IP autorizada</text>
-<text x="37" y="606.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">22: las tres EC2</text>
-<text x="37" y="626.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">80: pnk-frontend</text>
-<text x="37" y="646.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Jenkins: túnel SSH</text>
+<text x="37" y="566" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Administración</text>
+<text x="37" y="590.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Solo IP autorizada</text>
+<text x="37" y="611.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">22: las tres EC2</text>
+<text x="37" y="632.86" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">80: pnk-frontend</text>
+<text x="37" y="654.29" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Jenkins: túnel SSH</text>
 <rect x="25" y="730" width="175" height="110" rx="8" fill="#fff0e0" stroke="#c4610a" stroke-width="1.6"/>
-<text x="37" y="754" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">GitHub</text>
-<text x="37" y="776.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">PandaAkiraNakai/</text>
-<text x="37" y="796.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">pnkSecurityWeb</text>
+<text x="37" y="756" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">GitHub</text>
+<text x="37" y="780.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">PandaAkiraNakai/</text>
+<text x="37" y="801.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">pnkSecurityWeb</text>
 <rect x="300" y="190" width="250" height="215" rx="8" fill="#e7eefc" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="312" y="214" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">pnk-alb (balanceador)</text>
-<text x="312" y="236.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">443 HTTPS, TLS 1.2 y 1.3</text>
-<text x="312" y="256.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">80 solo redirige a 443</text>
-<text x="312" y="276.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">/api/*  → pnk-tg-backend</text>
-<text x="312" y="296.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">resto   → pnk-tg-frontend</text>
-<text x="312" y="316.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Certificado en ACM</text>
-<text x="312" y="336.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">También en pnk-publica-b</text>
-<text x="312" y="356.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">10.30.2.0/24 (us-east-1b)</text>
+<text x="312" y="216" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">pnk-alb (balanceador)</text>
+<text x="312" y="240.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">443 HTTPS, TLS 1.2 y 1.3</text>
+<text x="312" y="261.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">80 solo redirige a 443</text>
+<text x="312" y="282.86" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">/api/*  → pnk-tg-backend</text>
+<text x="312" y="304.28999999999996" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">resto   → pnk-tg-frontend</text>
+<text x="312" y="325.72" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Certificado en ACM</text>
+<text x="312" y="347.15" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">También en pnk-publica-b</text>
+<text x="312" y="368.58" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">10.30.2.0/24 (us-east-1b)</text>
 <rect x="670" y="180" width="320" height="120" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
-<text x="682" y="204" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">pnk-frontend · 10.30.1.20</text>
-<text x="682" y="226.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">EC2 · Nginx puerto 80</text>
-<text x="682" y="246.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">React en /var/www/pnk/current</text>
-<text x="682" y="266.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Estado: /healthz</text>
+<text x="682" y="206" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">pnk-frontend · 10.30.1.20</text>
+<text x="682" y="230.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">EC2 · Nginx puerto 80</text>
+<text x="682" y="251.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">React en /var/www/pnk/current</text>
+<text x="682" y="272.86" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Estado: /healthz</text>
 <rect x="670" y="400" width="320" height="145" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
-<text x="682" y="424" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">pnk-backend · 10.30.1.30</text>
-<text x="682" y="446.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">EC2 · Express puerto 3000</text>
-<text x="682" y="466.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Servicio systemd pnk-api</text>
-<text x="682" y="486.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Secretos en /etc/pnk</text>
-<text x="682" y="506.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Estado: /api/health</text>
+<text x="682" y="426" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">pnk-backend · 10.30.1.30</text>
+<text x="682" y="450.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">EC2 · Express puerto 3000</text>
+<text x="682" y="471.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Servicio systemd pnk-api</text>
+<text x="682" y="492.86" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Secretos en /etc/pnk</text>
+<text x="682" y="514.29" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Estado: /api/health</text>
 <rect x="670" y="680" width="320" height="145" rx="8" fill="#fff0e0" stroke="#c4610a" stroke-width="1.6"/>
-<text x="682" y="704" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">pnk-jenkins · 10.30.1.10</text>
-<text x="682" y="726.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">EC2 · Jenkins en 127.0.0.1:8080</text>
-<text x="682" y="746.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Trabajo pnk-u3 (Jenkinsfile)</text>
-<text x="682" y="766.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Credenciales pnk-frontend-ssh</text>
-<text x="682" y="786.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">y pnk-backend-ssh</text>
-<text x="1100" y="378" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#5b6474" text-anchor="start">pnk-privada-a · 10.30.11.0/24 (us-east-1a)</text>
-<text x="1100" y="400" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#5b6474" text-anchor="start">pnk-privada-b · 10.30.12.0/24 (us-east-1b)</text>
+<text x="682" y="706" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">pnk-jenkins · 10.30.1.10</text>
+<text x="682" y="730.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">EC2 · Jenkins en 127.0.0.1:8080</text>
+<text x="682" y="751.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Trabajo pnk-u3 (Jenkinsfile)</text>
+<text x="682" y="772.86" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Credenciales pnk-frontend-ssh</text>
+<text x="682" y="794.29" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">y pnk-backend-ssh</text>
+<text x="1100" y="378" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#5b6474" text-anchor="start">pnk-privada-a · 10.30.11.0/24 (us-east-1a)</text>
+<text x="1100" y="400" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#5b6474" text-anchor="start">pnk-privada-b · 10.30.12.0/24 (us-east-1b)</text>
 <rect x="1110" y="425" width="320" height="195" rx="8" fill="#e8f5ec" stroke="#1b7f3b" stroke-width="1.6"/>
-<text x="1122" y="449" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">pnk-bd · PostgreSQL 18</text>
-<text x="1122" y="471.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">RDS sin acceso público, cifrada</text>
-<text x="1122" y="491.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Base pnk</text>
-<text x="1122" y="511.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">pnk_app: cuenta de la API</text>
-<text x="1122" y="531.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">pnk_owner: migraciones</text>
-<text x="1122" y="551.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Respaldo diario</text>
-<text x="1122" y="571.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Registros en CloudWatch</text>
+<text x="1122" y="451" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">pnk-bd · PostgreSQL 18</text>
+<text x="1122" y="475.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">RDS sin acceso público, cifrada</text>
+<text x="1122" y="496.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Base pnk</text>
+<text x="1122" y="517.86" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">pnk_app: cuenta de la API</text>
+<text x="1122" y="539.29" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">pnk_owner: migraciones</text>
+<text x="1122" y="560.72" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Respaldo diario</text>
+<text x="1122" y="582.15" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Registros en CloudWatch</text>
 <polyline points="200,275 300,275" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <polyline points="550,240 670,240" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <polyline points="550,370 610,370 610,450 670,450" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
@@ -66,24 +66,24 @@
 <polyline points="670,785 200,785" fill="none" stroke="#c4610a" stroke-width="2.2" marker-end="url(#mc4610a)"/>
 <polyline points="200,595 275,595" fill="none" stroke="#5b6474" stroke-width="2.2" marker-end="url(#m5b6474)" stroke-dasharray="6 4"/>
 <polyline points="280,915 335,915" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
-<text x="345" y="920" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#1d2330" text-anchor="start">Tráfico de usuarios</text>
+<text x="345" y="920" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#1d2330" text-anchor="start">Tráfico de usuarios</text>
 <polyline points="570,915 625,915" fill="none" stroke="#c4610a" stroke-width="2.2" marker-end="url(#mc4610a)"/>
-<text x="635" y="920" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#1d2330" text-anchor="start">Despliegue con Jenkins</text>
+<text x="635" y="920" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#1d2330" text-anchor="start">Despliegue con Jenkins</text>
 <polyline points="860,915 915,915" fill="none" stroke="#5b6474" stroke-width="2.2" marker-end="url(#m5b6474)" stroke-dasharray="6 4"/>
-<text x="925" y="920" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#1d2330" text-anchor="start">Administración</text>
-<rect x="237" y="253" width="26" height="19" fill="#fff" opacity=".94"/>
-<text x="250" y="266" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#1f5fbf" text-anchor="middle" font-weight="600">443</text>
-<rect x="583" y="217" width="53" height="19" fill="#fff" opacity=".94"/>
-<text x="610" y="230" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#1f5fbf" text-anchor="middle" font-weight="600">HTTP 80</text>
-<rect x="572" y="419" width="80" height="19" fill="#fff" opacity=".94"/>
-<text x="612" y="432" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#1f5fbf" text-anchor="middle" font-weight="600">/api/* 3000</text>
-<rect x="1011" y="465" width="74" height="19" fill="#fff" opacity=".94"/>
-<text x="1048" y="478" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#1f5fbf" text-anchor="middle" font-weight="600">5432 · TLS</text>
-<rect x="732" y="607" width="195" height="19" fill="#fff" opacity=".94"/>
-<text x="830" y="620" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#c4610a" text-anchor="middle" font-weight="600">SSH 22 · rsync y migraciones</text>
-<rect x="878" y="342" width="114" height="19" fill="#fff" opacity=".94"/>
-<text x="935" y="355" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#c4610a" text-anchor="middle" font-weight="600">SSH 22 y HTTP 80</text>
-<rect x="354" y="547" width="141" height="19" fill="#fff" opacity=".94"/>
-<text x="425" y="560" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#c4610a" text-anchor="middle" font-weight="600">Comprobar: HTTPS 443</text>
-<rect x="348" y="763" width="175" height="19" fill="#fff" opacity=".94"/>
-<text x="435" y="776" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#c4610a" text-anchor="middle" font-weight="600">git (consulta cada 2 min)</text></svg>
+<text x="925" y="920" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#1d2330" text-anchor="start">Administración</text>
+<rect x="235" y="251" width="30" height="21" fill="#fff" opacity=".94"/>
+<text x="250" y="266" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#1f5fbf" text-anchor="middle" font-weight="600">443</text>
+<rect x="579" y="215" width="62" height="21" fill="#fff" opacity=".94"/>
+<text x="610" y="230" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#1f5fbf" text-anchor="middle" font-weight="600">HTTP 80</text>
+<rect x="565" y="417" width="94" height="21" fill="#fff" opacity=".94"/>
+<text x="612" y="432" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#1f5fbf" text-anchor="middle" font-weight="600">/api/* 3000</text>
+<rect x="1005" y="463" width="86" height="21" fill="#fff" opacity=".94"/>
+<text x="1048" y="478" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#1f5fbf" text-anchor="middle" font-weight="600">5432 · TLS</text>
+<rect x="716" y="605" width="229" height="21" fill="#fff" opacity=".94"/>
+<text x="830" y="620" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#c4610a" text-anchor="middle" font-weight="600">SSH 22 · rsync y migraciones</text>
+<rect x="868" y="340" width="133" height="21" fill="#fff" opacity=".94"/>
+<text x="935" y="355" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#c4610a" text-anchor="middle" font-weight="600">SSH 22 y HTTP 80</text>
+<rect x="342" y="545" width="165" height="21" fill="#fff" opacity=".94"/>
+<text x="425" y="560" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#c4610a" text-anchor="middle" font-weight="600">Comprobar: HTTPS 443</text>
+<rect x="333" y="761" width="205" height="21" fill="#fff" opacity=".94"/>
+<text x="435" y="776" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#c4610a" text-anchor="middle" font-weight="600">git (consulta cada 2 min)</text></svg>

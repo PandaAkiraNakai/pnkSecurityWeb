@@ -1,36 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1290" width="1500" height="1290"><defs><marker id="m1d2330" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2330"/></marker><marker id="n1d2330" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1d2330"/></marker><marker id="m5b6474" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6474"/></marker><marker id="n5b6474" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#5b6474"/></marker><marker id="m1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="n1f5fbf" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f5fbf"/></marker><marker id="mc4610a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4610a"/></marker><marker id="nc4610a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#c4610a"/></marker><marker id="m1b7f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f3b"/></marker><marker id="n1b7f3b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1b7f3b"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="nb3261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b3261e"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><text x="30" y="40" font-family="Noto Sans, Arial, sans-serif" font-size="26" fill="#1d2330" text-anchor="start" font-weight="600">Flujo integrado: armar y enviar un pedido</text>
-<text x="30" y="66" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#5b6474" text-anchor="start">Control que se comprueba: el usuario sale de la sesión y el precio siempre de la base</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1290" width="1500" height="1290"><defs><marker id="m1d2330" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2330"/></marker><marker id="n1d2330" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1d2330"/></marker><marker id="m5b6474" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6474"/></marker><marker id="n5b6474" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#5b6474"/></marker><marker id="m1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="n1f5fbf" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f5fbf"/></marker><marker id="mc4610a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4610a"/></marker><marker id="nc4610a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#c4610a"/></marker><marker id="m1b7f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f3b"/></marker><marker id="n1b7f3b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1b7f3b"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="nb3261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b3261e"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><text x="30" y="40" font-family="Noto Sans, Arial, sans-serif" font-size="30.7" fill="#1d2330" text-anchor="start" font-weight="600">Flujo integrado: armar y enviar un pedido</text>
+<text x="30" y="66" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#5b6474" text-anchor="start">Control que se comprueba: el usuario sale de la sesión y el precio siempre de la base</text>
 <rect x="15" y="925" width="1470" height="340" rx="8" fill="#fafbfc" stroke="#5b6474" stroke-dasharray="4 4"/>
 <rect x="15" y="640" width="1470" height="270" rx="8" fill="#fef6f5" stroke="#b3261e" stroke-dasharray="4 4"/>
 <rect x="15" y="380" width="1470" height="245" rx="8" fill="#fafbfc" stroke="#5b6474" stroke-dasharray="4 4"/>
 <rect x="15" y="160" width="1470" height="205" rx="8" fill="#fafbfc" stroke="#5b6474" stroke-dasharray="4 4"/>
 <line x1="110" y1="145" x2="110" y2="1270" stroke="#5b6474" stroke-width="1.4" stroke-dasharray="5 5"/>
 <rect x="15" y="90" width="190" height="55" rx="8" fill="#e7eefc" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="110" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="middle" font-weight="600">Usuario</text>
-<text x="110" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#5b6474" text-anchor="middle">navegador</text>
+<text x="110" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="middle" font-weight="600">Usuario</text>
+<text x="110" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#5b6474" text-anchor="middle">navegador</text>
 <line x1="470" y1="145" x2="470" y2="1270" stroke="#5b6474" stroke-width="1.4" stroke-dasharray="5 5"/>
 <rect x="375" y="90" width="190" height="55" rx="8" fill="#e7eefc" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="470" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="middle" font-weight="600">React</text>
-<text x="470" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#5b6474" text-anchor="middle">usePedido · api.ts</text>
+<text x="470" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="middle" font-weight="600">React</text>
+<text x="470" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#5b6474" text-anchor="middle">usePedido · api.ts</text>
 <line x1="890" y1="145" x2="890" y2="1270" stroke="#5b6474" stroke-width="1.4" stroke-dasharray="5 5"/>
 <rect x="795" y="90" width="190" height="55" rx="8" fill="#e7eefc" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="890" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="middle" font-weight="600">API Express</text>
-<text x="890" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#5b6474" text-anchor="middle">pnk-backend</text>
+<text x="890" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="middle" font-weight="600">API Express</text>
+<text x="890" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#5b6474" text-anchor="middle">pnk-backend</text>
 <line x1="1330" y1="145" x2="1330" y2="1270" stroke="#5b6474" stroke-width="1.4" stroke-dasharray="5 5"/>
 <rect x="1235" y="90" width="190" height="55" rx="8" fill="#e8f5ec" stroke="#1b7f3b" stroke-width="1.6"/>
-<text x="1330" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="middle" font-weight="600">PostgreSQL</text>
-<text x="1330" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#5b6474" text-anchor="middle">pnk-bd (pnk_app)</text>
+<text x="1330" y="113" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="middle" font-weight="600">PostgreSQL</text>
+<text x="1330" y="134" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#5b6474" text-anchor="middle">pnk-bd (pnk_app)</text>
 <polyline points="110,205 470,205" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="470,230 890,230" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <rect x="715" y="242" width="350" height="28" rx="5" fill="#fffbe9" stroke="#c9a227" stroke-width="1.2"/>
-<text x="890" y="261" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle">zod · límites por IP, correo y cuenta</text>
+<text x="890" y="261" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle">zod · límites por IP, correo y cuenta</text>
 <polyline points="890,290 1330,290" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="1330,315 890,315" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)" stroke-dasharray="6 4"/>
 <polyline points="890,345 470,345" fill="none" stroke="#1b7f3b" stroke-width="2.2" marker-end="url(#m1b7f3b)" stroke-dasharray="6 4"/>
 <polyline points="110,425 470,425" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="470,450 890,450" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <rect x="715" y="462" width="350" height="28" rx="5" fill="#fffbe9" stroke="#c9a227" stroke-width="1.2"/>
-<text x="890" y="481" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle">cookie válida · requiereSesion · zod</text>
+<text x="890" y="481" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle">cookie válida · requiereSesion · zod</text>
 <polyline points="890,510 1330,510" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="890,540 1330,540" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="1330,570 890,570" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)" stroke-dasharray="6 4"/>
@@ -39,7 +39,7 @@
 <polyline points="890,720 470,720" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)" stroke-dasharray="6 4"/>
 <polyline points="470,755 890,755" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
 <rect x="715" y="765" width="350" height="28" rx="5" fill="#fffbe9" stroke="#c9a227" stroke-width="1.2"/>
-<text x="890" y="784" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#b3261e" text-anchor="middle">zod estricto: campo no permitido</text>
+<text x="890" y="784" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#b3261e" text-anchor="middle">zod estricto: campo no permitido</text>
 <polyline points="890,815 470,815" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)" stroke-dasharray="6 4"/>
 <polyline points="470,850 890,850" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
 <polyline points="890,880 470,880" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)" stroke-dasharray="6 4"/>
@@ -49,44 +49,44 @@
 <polyline points="890,1052 1330,1052" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="890,1079 1330,1079" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <rect x="1180" y="1092" width="295" height="28" rx="5" fill="#fffbe9" stroke="#c9a227" stroke-width="1.2"/>
-<text x="1327" y="1111" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle">trigger: exige platos y precio congelado</text>
+<text x="1327" y="1111" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle">trigger: exige platos y precio congelado</text>
 <polyline points="890,1140 470,1140" fill="none" stroke="#1b7f3b" stroke-width="2.2" marker-end="url(#m1b7f3b)" stroke-dasharray="6 4"/>
 <polyline points="110,1170 470,1170" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="470,1195 890,1195" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="890,1220 1330,1220" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="890,1250 470,1250" fill="none" stroke="#1b7f3b" stroke-width="2.2" marker-end="url(#m1b7f3b)" stroke-dasharray="6 4"/>
-<rect x="25" y="166" width="152" height="20" fill="#fff" opacity=".94"/>
-<text x="28" y="180" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#5b6474" text-anchor="start" font-weight="600">1 · Inicio de sesión</text>
-<text x="290.0" y="198" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">correo y contraseña</text>
-<text x="680.0" y="223" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">POST /api/auth/login</text>
-<text x="1110.0" y="283" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">SELECT … FROM usuarios WHERE email = $1</text>
-<text x="1110.0" y="308" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">password_hash</text>
-<text x="680.0" y="338" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · cookie pnk_sesion HttpOnly, Secure, SameSite=Strict</text>
-<rect x="25" y="386" width="275" height="20" fill="#fff" opacity=".94"/>
-<text x="28" y="400" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#5b6474" text-anchor="start" font-weight="600">2 · Agregar un plato (queda guardado)</text>
-<text x="290.0" y="418" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">Agregar</text>
-<text x="680.0" y="443" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">PUT /restaurantes/1/pedido/items/5 {cantidad: 2}</text>
-<text x="1110.0" y="503" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">SELECT … FROM usuarios WHERE id = $1 AND activo</text>
-<text x="1110.0" y="533" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">BEGIN · plato visible en la carta · INSERT pedido_items · COMMIT</text>
-<text x="1110.0" y="563" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">platos con precio de items</text>
-<text x="680.0" y="593" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · pedido con el total calculado</text>
-<rect x="25" y="646" width="632" height="20" fill="#fff" opacity=".94"/>
-<text x="28" y="660" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#b3261e" text-anchor="start" font-weight="600">3 · Rechazos, también con peticiones directas sin pasar por React (no se escribe nada)</text>
-<text x="680.0" y="683" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="600">sin cookie: GET /restaurantes/1/pedido</text>
-<text x="680.0" y="713" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="600">401 · Debes iniciar sesión</text>
-<text x="680.0" y="748" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="600">PUT … {cantidad: 2, precio: 1}</text>
-<text x="680.0" y="808" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="600">400 · Solo se puede indicar la cantidad</text>
-<text x="680.0" y="843" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="600">PUT … cantidad 21 o plato de otro restaurante</text>
-<text x="680.0" y="873" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="600">400 · 404 (React muestra el mensaje en un Aviso)</text>
-<rect x="25" y="931" width="341" height="20" fill="#fff" opacity=".94"/>
-<text x="28" y="945" font-family="Noto Sans, Arial, sans-serif" font-size="14" fill="#5b6474" text-anchor="start" font-weight="600">4 · Enviar y volver a consultar (persistencia)</text>
-<text x="290.0" y="963" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">Enviar (confirma el total)</text>
-<text x="680.0" y="988" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">POST /restaurantes/1/pedido/enviar {}</text>
-<text x="1110.0" y="1018" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">BEGIN · SELECT pedido FOR UPDATE</text>
-<text x="1110.0" y="1045" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">UPDATE pedido_items SET precio, nombre = los de items</text>
-<text x="1110.0" y="1072" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">UPDATE pedidos SET estado = &#x27;enviado&#x27; · COMMIT</text>
-<text x="680.0" y="1133" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · pedido enviado</text>
-<text x="290.0" y="1163" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">recarga y abre Mi cuenta</text>
-<text x="680.0" y="1188" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">GET /api/yo/pedidos</text>
-<text x="1110.0" y="1213" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1d2330" text-anchor="middle" font-weight="600">SELECT … WHERE usuario_id = $1</text>
-<text x="680.0" y="1243" font-family="Noto Sans, Arial, sans-serif" font-size="12.5" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · el pedido sigue ahí, con su precio</text></svg>
+<rect x="25" y="164" width="178" height="22" fill="#fff" opacity=".94"/>
+<text x="28" y="180" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#5b6474" text-anchor="start" font-weight="600">1 · Inicio de sesión</text>
+<text x="290.0" y="198" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">correo y contraseña</text>
+<text x="680.0" y="223" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">POST /api/auth/login</text>
+<text x="1110.0" y="283" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">SELECT … FROM usuarios WHERE email = $1</text>
+<text x="1110.0" y="308" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">password_hash</text>
+<text x="680.0" y="338" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · pnk_sesion (HttpOnly, Secure, Strict)</text>
+<rect x="25" y="384" width="323" height="22" fill="#fff" opacity=".94"/>
+<text x="28" y="400" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#5b6474" text-anchor="start" font-weight="600">2 · Agregar un plato (queda guardado)</text>
+<text x="290.0" y="418" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">Agregar</text>
+<text x="680.0" y="443" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">PUT /restaurantes/1/pedido/items/5 {cantidad: 2}</text>
+<text x="1110.0" y="503" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">SELECT … FROM usuarios WHERE id = $1 AND activo</text>
+<text x="1110.0" y="533" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">BEGIN · plato en carta · INSERT pedido_items</text>
+<text x="1110.0" y="563" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">platos con precio de items</text>
+<text x="680.0" y="593" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · pedido con el total calculado</text>
+<rect x="25" y="644" width="744" height="22" fill="#fff" opacity=".94"/>
+<text x="28" y="660" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#b3261e" text-anchor="start" font-weight="600">3 · Rechazos, también con peticiones directas sin pasar por React (no se escribe nada)</text>
+<text x="680.0" y="683" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#b3261e" text-anchor="middle" font-weight="600">sin cookie: GET /restaurantes/1/pedido</text>
+<text x="680.0" y="713" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#b3261e" text-anchor="middle" font-weight="600">401 · Debes iniciar sesión</text>
+<text x="680.0" y="748" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#b3261e" text-anchor="middle" font-weight="600">PUT … {cantidad: 2, precio: 1}</text>
+<text x="680.0" y="808" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#b3261e" text-anchor="middle" font-weight="600">400 · Solo se puede indicar la cantidad</text>
+<text x="680.0" y="843" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#b3261e" text-anchor="middle" font-weight="600">PUT … cantidad 21 o plato de otro restaurante</text>
+<text x="680.0" y="873" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#b3261e" text-anchor="middle" font-weight="600">400 · 404 (React muestra el mensaje en un Aviso)</text>
+<rect x="25" y="928" width="401" height="22" fill="#fff" opacity=".94"/>
+<text x="28" y="945" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#5b6474" text-anchor="start" font-weight="600">4 · Enviar y volver a consultar (persistencia)</text>
+<text x="290.0" y="963" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">Enviar (confirma el total)</text>
+<text x="680.0" y="988" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">POST /restaurantes/1/pedido/enviar {}</text>
+<text x="1110.0" y="1018" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">BEGIN · SELECT pedido FOR UPDATE</text>
+<text x="1110.0" y="1045" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">UPDATE pedido_items SET precio, nombre = los de items</text>
+<text x="1110.0" y="1072" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">UPDATE pedidos SET estado = &#x27;enviado&#x27; · COMMIT</text>
+<text x="680.0" y="1133" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · pedido enviado</text>
+<text x="290.0" y="1163" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">recarga y abre Mi cuenta</text>
+<text x="680.0" y="1188" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">GET /api/yo/pedidos</text>
+<text x="1110.0" y="1213" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1d2330" text-anchor="middle" font-weight="600">SELECT … WHERE usuario_id = $1</text>
+<text x="680.0" y="1243" font-family="Noto Sans, Arial, sans-serif" font-size="14.8" fill="#1b7f3b" text-anchor="middle" font-weight="600">200 · el pedido sigue ahí, con su precio</text></svg>

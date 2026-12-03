@@ -1,128 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000"><defs><marker id="m1d2330" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2330"/></marker><marker id="n1d2330" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1d2330"/></marker><marker id="m5b6474" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6474"/></marker><marker id="n5b6474" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#5b6474"/></marker><marker id="m1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="n1f5fbf" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f5fbf"/></marker><marker id="mc4610a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4610a"/></marker><marker id="nc4610a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#c4610a"/></marker><marker id="m1b7f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f3b"/></marker><marker id="n1b7f3b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1b7f3b"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="nb3261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b3261e"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><text x="30" y="40" font-family="Noto Sans, Arial, sans-serif" font-size="26" fill="#1d2330" text-anchor="start" font-weight="600">Arquitectura del backend (Express con TypeScript)</text>
-<text x="30" y="66" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#5b6474" text-anchor="start">backend/src · server.ts lee config.ts, crea RepoPg y llama a crearApp (app.ts)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000"><defs><marker id="m1d2330" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2330"/></marker><marker id="n1d2330" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1d2330"/></marker><marker id="m5b6474" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6474"/></marker><marker id="n5b6474" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#5b6474"/></marker><marker id="m1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="n1f5fbf" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f5fbf"/></marker><marker id="mc4610a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4610a"/></marker><marker id="nc4610a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#c4610a"/></marker><marker id="m1b7f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f3b"/></marker><marker id="n1b7f3b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1b7f3b"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="nb3261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b3261e"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><text x="30" y="40" font-family="Noto Sans, Arial, sans-serif" font-size="30.7" fill="#1d2330" text-anchor="start" font-weight="600">Arquitectura del backend (Express con TypeScript)</text>
+<text x="30" y="66" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#5b6474" text-anchor="start">backend/src · server.ts lee config.ts, crea RepoPg y llama a crearApp (app.ts)</text>
 <rect x="25" y="90" width="1450" height="165" rx="10" fill="#f5f8fe" stroke="#1f5fbf" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="39" y="114" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#1f5fbf" text-anchor="start" font-weight="600">1 · Middleware global, en este orden</text>
+<text x="39" y="114" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#1f5fbf" text-anchor="start" font-weight="600">1 · Middleware global, en este orden</text>
 <rect x="40" y="130" width="178" height="105" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="52" y="154" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">helmet</text>
-<text x="52" y="176.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">HSTS, CSP y</text>
-<text x="52" y="195.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">otras cabeceras</text>
+<text x="52" y="156" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">helmet</text>
+<text x="52" y="180.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">HSTS, CSP y</text>
+<text x="52" y="200.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">otras cabeceras</text>
 <polyline points="218,180 244,180" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <rect x="244" y="130" width="178" height="105" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="256" y="154" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">no-store</text>
-<text x="256" y="176.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Cache-Control</text>
+<text x="256" y="156" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">no-store</text>
+<text x="256" y="180.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Cache-Control</text>
 <polyline points="422,180 448,180" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <rect x="448" y="130" width="178" height="105" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="460" y="154" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Registro</text>
-<text x="460" y="176.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">método, ruta, estado</text>
-<text x="460" y="195.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">e IP; sin cuerpos</text>
+<text x="460" y="156" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Registro</text>
+<text x="460" y="180.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">método, ruta, estado</text>
+<text x="460" y="200.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">e IP; sin cuerpos</text>
 <polyline points="626,180 652,180" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <rect x="652" y="130" width="178" height="105" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="664" y="154" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Solo JSON</text>
-<text x="664" y="176.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">415 si no es</text>
-<text x="664" y="195.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">application/json</text>
+<text x="664" y="156" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Solo JSON</text>
+<text x="664" y="180.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">415 si no es</text>
+<text x="664" y="200.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">application/json</text>
 <polyline points="830,180 856,180" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <rect x="856" y="130" width="178" height="105" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="868" y="154" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">express.json</text>
-<text x="868" y="176.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">máximo 10 kB</text>
-<text x="868" y="195.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">400 o 413</text>
+<text x="868" y="156" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">express.json</text>
+<text x="868" y="180.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">máximo 10 kB</text>
+<text x="868" y="200.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">400 o 413</text>
 <polyline points="1034,180 1060,180" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <rect x="1060" y="130" width="178" height="105" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="1072" y="154" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">cookieParser</text>
-<text x="1072" y="176.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">cookie</text>
-<text x="1072" y="195.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">pnk_sesion</text>
+<text x="1072" y="156" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">cookieParser</text>
+<text x="1072" y="180.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">cookie</text>
+<text x="1072" y="200.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">pnk_sesion</text>
 <polyline points="1238,180 1264,180" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <rect x="1264" y="130" width="178" height="105" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="1.6"/>
-<text x="1276" y="154" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Sesión</text>
-<text x="1276" y="176.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">jwt.verify HS256</text>
-<text x="1276" y="195.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">(no obliga)</text>
+<text x="1276" y="156" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Sesión</text>
+<text x="1276" y="180.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">jwt.verify HS256</text>
+<text x="1276" y="200.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">(no obliga)</text>
 <rect x="25" y="285" width="1450" height="235" rx="10" fill="none" stroke="#1d2330" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="39" y="309" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#1d2330" text-anchor="start" font-weight="600">2 · Rutas /api (Router). Las cajas rojas pasan antes por requiereSesion: 401 sin sesión o con la cuenta desactivada</text>
+<text x="39" y="309" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#1d2330" text-anchor="start" font-weight="600">2 · Rutas /api (Router). Las cajas rojas pasan antes por requiereSesion: 401 sin sesión o con la cuenta desactivada</text>
 <rect x="40" y="325" width="190" height="175" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
-<text x="52" y="349" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Salud y carta</text>
-<text x="52" y="371.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /health</text>
-<text x="52" y="390.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /restaurantes</text>
-<text x="52" y="410.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /restaurantes/:id</text>
-<text x="52" y="429.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /restaurantes/:id/</text>
-<text x="52" y="449.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">      comentarios</text>
+<text x="52" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Salud y carta</text>
+<text x="52" y="375.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /health</text>
+<text x="52" y="395.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /restaurantes</text>
+<text x="52" y="416.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /restaurantes/:id</text>
+<text x="52" y="437.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /restaurantes/:id/</text>
+<text x="52" y="458.36" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">      comentarios</text>
 <rect x="245" y="325" width="215" height="175" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
-<text x="257" y="349" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Autenticación</text>
-<text x="257" y="371.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">POST /auth/login</text>
-<text x="257" y="390.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">POST /auth/registro</text>
-<text x="257" y="410.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">POST /auth/logout</text>
+<text x="257" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Autenticación</text>
+<text x="257" y="375.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">POST /auth/login</text>
+<text x="257" y="395.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">POST /auth/registro</text>
+<text x="257" y="416.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">POST /auth/logout</text>
 <rect x="475" y="325" width="190" height="175" rx="8" fill="#fdf1f0" stroke="#b3261e" stroke-width="1.6"/>
-<text x="487" y="349" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Cuenta</text>
-<text x="487" y="371.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /auth/yo</text>
-<text x="487" y="390.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /yo/pedidos</text>
-<text x="487" y="410.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /yo/comentarios</text>
+<text x="487" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Cuenta</text>
+<text x="487" y="375.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /auth/yo</text>
+<text x="487" y="395.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /yo/pedidos</text>
+<text x="487" y="416.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /yo/comentarios</text>
 <rect x="680" y="325" width="300" height="175" rx="8" fill="#fdf1f0" stroke="#b3261e" stroke-width="1.6"/>
-<text x="692" y="349" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Comentarios</text>
-<text x="692" y="371.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">POST /restaurantes/:id/comentarios</text>
-<text x="692" y="390.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">PUT /comentarios/:id</text>
-<text x="692" y="410.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">DELETE /comentarios/:id</text>
+<text x="692" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Comentarios</text>
+<text x="692" y="375.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">POST /restaurantes/:id/comentarios</text>
+<text x="692" y="395.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">PUT /comentarios/:id</text>
+<text x="692" y="416.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">DELETE /comentarios/:id</text>
 <rect x="995" y="325" width="465" height="175" rx="8" fill="#fdf1f0" stroke="#b3261e" stroke-width="1.6"/>
-<text x="1007" y="349" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Pedidos (ninguna ruta recibe un id de pedido)</text>
-<text x="1007" y="371.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">GET /restaurantes/:id/pedido</text>
-<text x="1007" y="390.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">PUT /restaurantes/:id/pedido/items/:itemId</text>
-<text x="1007" y="410.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">DELETE /restaurantes/:id/pedido</text>
-<text x="1007" y="429.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">POST /restaurantes/:id/pedido/enviar</text>
+<text x="1007" y="351" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Pedidos (ninguna ruta recibe un id de pedido)</text>
+<text x="1007" y="375.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">GET /restaurantes/:id/pedido</text>
+<text x="1007" y="395.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">PUT /restaurantes/:id/pedido/items/:itemId</text>
+<text x="1007" y="416.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">DELETE /restaurantes/:id/pedido</text>
+<text x="1007" y="437.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">POST /restaurantes/:id/pedido/enviar</text>
 <rect x="25" y="550" width="1050" height="180" rx="10" fill="#f3faf5" stroke="#1b7f3b" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="39" y="574" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#1b7f3b" text-anchor="start" font-weight="600">3 · Validación y lógica de negocio (app.ts)</text>
+<text x="39" y="574" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#1b7f3b" text-anchor="start" font-weight="600">3 · Validación y lógica de negocio (app.ts)</text>
 <rect x="40" y="588" width="235" height="132" rx="8" fill="#fff" stroke="#1b7f3b" stroke-width="1.6"/>
-<text x="52" y="612" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">validar (zod)</text>
-<text x="52" y="634.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">esquemas estrictos:</text>
-<text x="52" y="653.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">campo extra → 400</text>
-<text x="52" y="673.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">ids enteros positivos</text>
-<text x="52" y="692.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">texto de 1 a 500</text>
+<text x="52" y="614" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">validar (zod)</text>
+<text x="52" y="638.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">esquemas estrictos:</text>
+<text x="52" y="658.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">campo extra → 400</text>
+<text x="52" y="679.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">ids enteros positivos</text>
+<text x="52" y="700.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">texto de 1 a 500</text>
 <rect x="298" y="588" width="235" height="132" rx="8" fill="#fff" stroke="#1b7f3b" stroke-width="1.6"/>
-<text x="310" y="612" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Límites</text>
-<text x="310" y="634.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">LimitePorClave (IP)</text>
-<text x="310" y="653.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">FallosPorCorreo</text>
-<text x="310" y="673.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Semaforo (bcrypt)</text>
-<text x="310" y="692.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">→ 429</text>
+<text x="310" y="614" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Límites</text>
+<text x="310" y="638.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">LimitePorClave (IP)</text>
+<text x="310" y="658.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">FallosPorCorreo</text>
+<text x="310" y="679.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Semaforo (bcrypt)</text>
+<text x="310" y="700.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">→ 429</text>
 <rect x="556" y="588" width="235" height="132" rx="8" fill="#fff" stroke="#1b7f3b" stroke-width="1.6"/>
-<text x="568" y="612" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">comentarioPropio</text>
-<text x="568" y="634.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">404 si no existe</text>
-<text x="568" y="653.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">403 si es de otro</text>
-<text x="568" y="673.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">(y otra vez en</text>
-<text x="568" y="692.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">el WHERE)</text>
+<text x="568" y="614" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">comentarioPropio</text>
+<text x="568" y="638.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">404 si no existe</text>
+<text x="568" y="658.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">403 si es de otro</text>
+<text x="568" y="679.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">(y otra vez en</text>
+<text x="568" y="700.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">el WHERE)</text>
 <rect x="814" y="588" width="235" height="132" rx="8" fill="#fff" stroke="#1b7f3b" stroke-width="1.6"/>
-<text x="826" y="612" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Pedido</text>
-<text x="826" y="634.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">usuario: la sesión</text>
-<text x="826" y="653.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">precio: la base</text>
-<text x="826" y="673.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">total: la API</text>
-<text x="826" y="692.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">vacío → 400</text>
+<text x="826" y="614" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Pedido</text>
+<text x="826" y="638.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">usuario: la sesión</text>
+<text x="826" y="658.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">precio: la base</text>
+<text x="826" y="679.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">total: la API</text>
+<text x="826" y="700.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">vacío → 400</text>
 <rect x="1105" y="550" width="370" height="180" rx="8" fill="#fdf1f0" stroke="#b3261e" stroke-width="1.6"/>
-<text x="1117" y="574" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Manejador de errores (último)</text>
-<text x="1117" y="596.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">ErrorHttp → su código y {&quot;error&quot;: …}</text>
-<text x="1117" y="616.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">JSON mal formado → 400</text>
-<text x="1117" y="636.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Otros errores 4xx → Petición no válida</text>
-<text x="1117" y="656.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">Lo demás → 500 &quot;Error interno&quot;</text>
-<text x="1117" y="676.0" font-family="Noto Sans, Arial, sans-serif" font-size="13.5" fill="#2d3442" text-anchor="start">El detalle queda solo en el registro</text>
+<text x="1117" y="576" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Manejador de errores (último)</text>
+<text x="1117" y="600.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">ErrorHttp → su código y {&quot;error&quot;: …}</text>
+<text x="1117" y="621.43" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">JSON mal formado → 400</text>
+<text x="1117" y="642.86" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Otros errores 4xx → Petición no válida</text>
+<text x="1117" y="664.29" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">Lo demás → 500 &quot;Error interno&quot;</text>
+<text x="1117" y="685.72" font-family="Noto Sans, Arial, sans-serif" font-size="15.9" fill="#2d3442" text-anchor="start">El detalle queda solo en el registro</text>
 <rect x="25" y="760" width="1050" height="215" rx="10" fill="#fff9f3" stroke="#c4610a" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="39" y="784" font-family="Noto Sans, Arial, sans-serif" font-size="15" fill="#c4610a" text-anchor="start" font-weight="600">4 · Acceso a datos</text>
+<text x="39" y="784" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#c4610a" text-anchor="start" font-weight="600">4 · Acceso a datos</text>
 <rect x="40" y="805" width="260" height="150" rx="8" fill="#fff" stroke="#c4610a" stroke-width="1.6"/>
-<text x="52" y="829" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">Repo (repo.ts)</text>
-<text x="52" y="851.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Interfaz: la lógica no</text>
-<text x="52" y="870.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">conoce SQL</text>
-<text x="52" y="890.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">En las pruebas la implementa</text>
-<text x="52" y="909.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">test/repo-memoria.ts</text>
+<text x="52" y="831" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">Repo (repo.ts)</text>
+<text x="52" y="855.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Interfaz: la lógica no</text>
+<text x="52" y="875.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">conoce SQL</text>
+<text x="52" y="896.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">En las pruebas la implementa</text>
+<text x="52" y="917.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">test/repo-memoria.ts</text>
 <rect x="405" y="805" width="310" height="150" rx="8" fill="#fff" stroke="#c4610a" stroke-width="1.6"/>
-<text x="417" y="829" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">RepoPg (repo-pg.ts)</text>
-<text x="417" y="851.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Consultas parametrizadas ($1, $2…)</text>
-<text x="417" y="870.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Transacciones y FOR UPDATE</text>
-<text x="417" y="890.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Congela precio al enviar</text>
-<text x="417" y="909.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Pool de 10 conexiones</text>
+<text x="417" y="831" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">RepoPg (repo-pg.ts)</text>
+<text x="417" y="855.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Consultas parametrizadas ($1, $2…)</text>
+<text x="417" y="875.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Transacciones y FOR UPDATE</text>
+<text x="417" y="896.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Congela precio al enviar</text>
+<text x="417" y="917.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Pool de 10 conexiones</text>
 <rect x="780" y="805" width="280" height="150" rx="8" fill="#e8f5ec" stroke="#1b7f3b" stroke-width="1.6"/>
-<text x="792" y="829" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">PostgreSQL (pnk-bd)</text>
-<text x="792" y="851.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Cuenta pnk_app</text>
-<text x="792" y="870.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Permisos por columna</text>
-<text x="792" y="890.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">CHECK, FK y triggers</text>
-<text x="792" y="909.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">TLS verify-full</text>
+<text x="792" y="831" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">PostgreSQL (pnk-bd)</text>
+<text x="792" y="855.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Cuenta pnk_app</text>
+<text x="792" y="875.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Permisos por columna</text>
+<text x="792" y="896.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">CHECK, FK y triggers</text>
+<text x="792" y="917.52" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">TLS verify-full</text>
 <rect x="1105" y="805" width="370" height="150" rx="8" fill="#f3f4f7" stroke="#5b6474" stroke-width="1.6"/>
-<text x="1117" y="829" font-family="Noto Sans, Arial, sans-serif" font-size="16" fill="#1d2330" text-anchor="start" font-weight="600">migrar.ts (lo ejecuta Jenkins)</text>
-<text x="1117" y="851.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Aplica db/migraciones en orden</text>
-<text x="1117" y="870.5" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Una transacción por archivo</text>
-<text x="1117" y="890.0" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#2d3442" text-anchor="start">Cuenta pnk_owner, aparte de la API</text>
+<text x="1117" y="831" font-family="Noto Sans, Arial, sans-serif" font-size="18.3" fill="#1d2330" text-anchor="start" font-weight="600">migrar.ts (lo ejecuta Jenkins)</text>
+<text x="1117" y="855.0" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Aplica db/migraciones en orden</text>
+<text x="1117" y="875.84" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Una transacción por archivo</text>
+<text x="1117" y="896.68" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#2d3442" text-anchor="start">Cuenta pnk_owner, aparte de la API</text>
 <polyline points="750,255 750,285" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="550,520 550,550" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)"/>
 <polyline points="1290,520 1290,550" fill="none" stroke="#b3261e" stroke-width="2.2" marker-end="url(#mb3261e)"/>
@@ -131,6 +131,6 @@
 <polyline points="405,880 300,880" fill="none" stroke="#1d2330" stroke-width="2.2" marker-end="url(#m1d2330)" stroke-dasharray="5 4"/>
 <polyline points="715,880 780,880" fill="none" stroke="#1f5fbf" stroke-width="2.2" marker-end="url(#m1f5fbf)"/>
 <polyline points="1105,880 1060,880" fill="none" stroke="#5b6474" stroke-width="2.2" marker-end="url(#m5b6474)" stroke-dasharray="5 4"/>
-<text x="1345" y="541" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="600">next(error)</text>
-<text x="352" y="868" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#1d2330" text-anchor="middle" font-weight="600">implementa</text>
-<text x="747" y="868" font-family="Noto Sans, Arial, sans-serif" font-size="13" fill="#1f5fbf" text-anchor="middle" font-weight="600">5432</text></svg>
+<text x="1345" y="541" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#b3261e" text-anchor="middle" font-weight="600">next(error)</text>
+<text x="352" y="868" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#1d2330" text-anchor="middle" font-weight="600">implementa</text>
+<text x="747" y="868" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#1f5fbf" text-anchor="middle" font-weight="600">5432</text></svg>

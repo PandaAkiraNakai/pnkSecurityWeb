@@ -7,11 +7,14 @@ from html import escape
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TINTA, GRIS, AZUL, NARANJA, VERDE, ROJO = '#1d2330', '#5b6474', '#1f5fbf', '#c4610a', '#1b7f3b', '#b3261e'
 
+K = 1.18  # escala de la letra: legible al imprimir en una página horizontal
+
 class D:
     def __init__(s, w, h, titulo, sub):
         s.w, s.h, s.o, s.fin = w, h, [], []
         s.t(30, 40, titulo, 26, negrita=True); s.t(30, 66, sub, 15, color=GRIS)
     def t(s, x, y, txt, tam=14, color=TINTA, negrita=False, ancla='start', mono=False, encima=False, fondo=False):
+        tam = round(tam * K, 1)
         f = 'DejaVu Sans Mono, monospace' if mono else 'Noto Sans, Arial, sans-serif'
         ancho = len(txt) * tam * (0.6 if mono else 0.56)
         x0 = x - (ancho / 2 if ancla == 'middle' else ancho if ancla == 'end' else 0)
@@ -19,7 +22,7 @@ class D:
         l = s.fin if encima else s.o
         if fondo:
             af = len(txt) * tam * 0.52; xf = x - (af / 2 if ancla == 'middle' else af if ancla == 'end' else 0)
-            l.append(f'<rect x="{xf-3:.0f}" y="{y-tam:.0f}" width="{af+6:.0f}" height="{tam+6}" fill="#fff" opacity=".94"/>')
+            l.append(f'<rect x="{xf-3:.0f}" y="{y-tam:.0f}" width="{af+6:.0f}" height="{tam+6:.0f}" fill="#fff" opacity=".94"/>')
         l.append(f'<text x="{x}" y="{y}" font-family="{f}" font-size="{tam}" fill="{color}" text-anchor="{ancla}"{" font-weight=\"600\"" if negrita else ""}>{escape(txt)}</text>')
     def rect(s, x, y, w, h, relleno='#fff', borde=TINTA, trazo=1.6, dash='', r=8):
         s.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{relleno}" stroke="{borde}" stroke-width="{trazo}"{f" stroke-dasharray=\"{dash}\"" if dash else ""}/>')
@@ -27,10 +30,10 @@ class D:
         s.rect(x, y, w, h, relleno, color, 1.6, '7 5', 10); s.t(x + 14, y + 24, nombre, 15, color, True)
     def caja(s, x, y, w, h, titulo, lineas=(), relleno='#fff', borde=TINTA, tam=13.5, mono=False):
         s.rect(x, y, w, h, relleno, borde)
-        s.t(x + 12, y + 24, titulo, 16, TINTA, True)
+        s.t(x + 12, y + 26, titulo, 15.5, TINTA, True)
         for i, l in enumerate(lineas):
-            yy = y + 46 + i * (tam + 6.5)
-            if len(l) * tam * (0.6 if mono else 0.53) > w - 20: print('línea ancha:', titulo, '|', l)
+            yy = y + 50 + i * (tam * K + 5.5)
+            if len(l) * tam * K * (0.6 if mono else 0.5) > w - 18: print('línea ancha:', titulo, '|', l)
             if yy > y + h - 5: print('caja corta:', titulo, '|', l)
             s.t(x + 12, yy, l, tam, '#2d3442', mono=mono)
     def flecha(s, pts, color=TINTA, txt='', en=None, dash='', ancla='middle', doble=False, tam=13, fondo=True):
@@ -54,7 +57,7 @@ d.grupo(250, 95, 1225, 780, 'VPC pnk-vpc · 10.30.0.0/16', TINTA)
 d.grupo(275, 135, 760, 720, 'Subred pública pnk-publica-a · 10.30.1.0/24 (us-east-1a)', GRIS, '#f7f8fa')
 d.grupo(1085, 330, 370, 330, 'Subredes privadas (sin ruta a Internet)', GRIS, '#f7f8fa')
 d.caja(25, 230, 175, 90, 'Usuario', ['Navegador', 'HTTPS'], '#e7eefc', AZUL)
-d.caja(25, 540, 175, 140, 'Administración', ['Solo la IP autorizada', '22: las tres EC2', '80: pnk-frontend', 'Jenkins: túnel SSH'], '#f3f4f7', GRIS)
+d.caja(25, 540, 175, 140, 'Administración', ['Solo IP autorizada', '22: las tres EC2', '80: pnk-frontend', 'Jenkins: túnel SSH'], '#f3f4f7', GRIS)
 d.caja(25, 730, 175, 110, 'GitHub', ['PandaAkiraNakai/', 'pnkSecurityWeb'], '#fff0e0', NARANJA)
 d.caja(300, 190, 250, 215, 'pnk-alb (balanceador)', ['443 HTTPS, TLS 1.2 y 1.3', '80 solo redirige a 443', '/api/*  → pnk-tg-backend', 'resto   → pnk-tg-frontend', 'Certificado en ACM', 'También en pnk-publica-b', '10.30.2.0/24 (us-east-1b)'], '#e7eefc', AZUL)
 d.caja(670, 180, 320, 120, 'pnk-frontend · 10.30.1.20', ['EC2 · Nginx puerto 80', 'React en /var/www/pnk/current', 'Estado: /healthz'])
@@ -89,13 +92,13 @@ RES = {
  'pedidos': ["CHECK estado IN ('abierto','enviado')", "CHECK enviado solo si estado = 'enviado'", 'UNIQUE (usuario_id, restaurante_id)', "  WHERE estado = 'abierto'", 'TRIGGER pedidos_enviado_inmutable', 'TRIGGER pedidos_envio_congelado'],
  'pedido_items': ['CHECK cantidad entre 1 y 20', 'CHECK precio >= 0', 'CHECK nombre y precio: ambos o ninguno', 'TRIGGER pedido_items_solo_abierto'],
 }
-POS = {'direcciones': (30, 100), 'restaurantes': (30, 330), 'cartas': (435, 100), 'categorias': (435, 385), 'items': (435, 640), 'pedidos': (840, 100), 'pedido_items': (840, 560), 'usuarios': (1245, 100), 'comentarios': (1245, 560)}
-W, F = 330, 22
-d = D(1605, 1060, 'Modelo físico de la base pnk (PostgreSQL 18)', 'Creado por db/migraciones/001 a 006 · PK clave primaria · FK clave foránea · * obligatorio · 1 y N: cardinalidad')
+POS = {'direcciones': (20, 95), 'restaurantes': (20, 315), 'cartas': (435, 95), 'categorias': (435, 375), 'items': (435, 620), 'pedidos': (850, 95), 'pedido_items': (850, 570), 'usuarios': (1265, 95), 'comentarios': (1265, 570)}
+W, F = 350, 25
+d = D(1635, 1145, 'Modelo físico de la base pnk (PostgreSQL 18)', 'Creado por db/migraciones/001 a 006 · PK clave primaria · FK clave foránea · * obligatorio · 1 y N: cardinalidad')
 alto = {}
 for t, (x, y) in POS.items():
     cols, res = tablas[t], RES.get(t, [])
-    h = 34 + len(cols) * F + (len(res) * 19 + 12 if res else 4); alto[t] = h
+    h = 34 + len(cols) * F + (len(res) * 22 + 12 if res else 4); alto[t] = h
     d.rect(x, y, W, h); d.rect(x, y, W, 30, '#e7eefc' if t in ('pedidos', 'pedido_items', 'comentarios', 'usuarios') else '#f3f4f7')
     d.t(x + 12, y + 21, t, 16, TINTA, True)
     for i, (c, tipo, nn) in enumerate(cols):
@@ -104,23 +107,23 @@ for t, (x, y) in POS.items():
         d.t(x + 58, yy, c + ('*' if nn else ''), 14, TINTA, c in PK[t]); d.t(x + W - 10, yy, tipo, 12.5, GRIS, ancla='end', mono=True)
     if res:
         y0 = y + 40 + len(cols) * F; d.o.append(f'<line x1="{x}" y1="{y0}" x2="{x+W}" y2="{y0}" stroke="#c9ced8"/>')
-        for i, r in enumerate(res): d.t(x + 12, y0 + 18 + i * 19, r, 12.5, '#2d3442')
+        for i, r in enumerate(res): d.t(x + 12, y0 + 19 + i * 22, r, 12.3, '#2d3442')
 def rel(pts, uno, muchos, borra=''):
     d.o.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="2"/>' % (' '.join(f'{a},{b}' for a, b in pts), TINTA))
     d.t(*uno, '1', 15, ROJO, True, 'middle', encima=True); d.t(*muchos, 'N', 15, ROJO, True, 'middle', encima=True)
 B = lambda t: POS[t][1] + alto[t]
-rel([(195, B('direcciones')), (195, 330)], (210, B('direcciones') + 20), (210, 322))
-rel([(360, 400), (385, 400), (385, 170), (435, 170)], (372, 394), (422, 164))
-rel([(600, B('cartas')), (600, 385)], (615, B('cartas') + 20), (615, 377))
-rel([(600, B('categorias')), (600, 640)], (615, B('categorias') + 20), (615, 632))
-rel([(765, 680), (840, 680)], (778, 674), (826, 674))
-rel([(1005, B('pedidos')), (1005, 560)], (1020, B('pedidos') + 20), (1020, 552))
-rel([(1170, 170), (1245, 170)], (1232, 164), (1184, 164))
-rel([(1410, B('usuarios')), (1410, 560)], (1425, B('usuarios') + 20), (1425, 552))
-rel([(360, 440), (405, 440), (405, 345), (800, 345), (800, 190), (840, 190)], (372, 434), (828, 184))
-rel([(110, B('restaurantes')), (110, 1025), (1410, 1025), (1410, B('comentarios'))], (125, B('restaurantes') + 20), (1425, B('comentarios') + 22))
-d.t(845, 925, 'nombre y precio se congelan al enviar el pedido (006)', 13, GRIS)
-d.t(845, 947, 'schema_migraciones registra cada archivo aplicado', 13, GRIS)
+rel([(195, B('direcciones')), (195, 315)], (212, B('direcciones') + 22), (212, 308))
+rel([(370, 400), (395, 400), (395, 170), (435, 170)], (382, 393), (422, 163))
+rel([(610, B('cartas')), (610, 375)], (627, B('cartas') + 22), (627, 368))
+rel([(610, B('categorias')), (610, 620)], (627, B('categorias') + 22), (627, 613))
+rel([(785, 660), (850, 660)], (798, 653), (836, 653))
+rel([(1025, B('pedidos')), (1025, 570)], (1042, B('pedidos') + 22), (1042, 563))
+rel([(1200, 170), (1265, 170)], (1250, 163), (1214, 163))
+rel([(1440, B('usuarios')), (1440, 570)], (1457, B('usuarios') + 22), (1457, 563))
+rel([(370, 450), (412, 450), (412, 352), (818, 352), (818, 200), (850, 200)], (382, 443), (836, 193))
+rel([(110, B('restaurantes')), (110, 1115), (1440, 1115), (1440, B('comentarios'))], (127, B('restaurantes') + 22), (1457, B('comentarios') + 24))
+d.t(855, 985, 'nombre y precio se congelan al enviar (006)', 13, GRIS)
+d.t(855, 1012, 'schema_migraciones registra cada archivo', 13, GRIS)
 d.guardar('02_modelo_fisico.svg')
 
 # 3 · Backend ---------------------------------------------------------------------------------
@@ -159,7 +162,7 @@ d.grupo(25, 465, 1450, 180, 'Componentes (components/)', VERDE, '#f3faf5')
 for x, w, a, b in [(45, 205, 'Sesion', ['login y cerrar', 'sesión; abre Registro']), (270, 190, 'Registro', ['ventana con foco', 'atrapado']), (480, 210, 'CartaRestaurante', ['platos y botón', 'Agregar']), (710, 220, 'PanelPedido', ['cantidades, vaciar,', 'enviar (confirma)', 'cargando / ocupado']), (950, 220, 'Comentarios', ['publicar, editar y', 'borrar los propios;', 'texto, nunca HTML']), (1190, 265, 'Aviso · Enlace · Imagen', ['errores y éxitos;', 'enlaces internos;', 'foto con respaldo'])]: d.caja(x, 505, w, 125, a, b, '#fff', VERDE, 13)
 d.flecha([(550, 215), (550, 265)]); d.flecha([(620, 430), (620, 465)]); d.flecha([(300, 215), (300, 240), (12, 240), (12, 565), (45, 565)], TINTA)
 d.grupo(25, 680, 1450, 165, 'Estado y servicios', NARANJA, '#fff9f3')
-d.caja(45, 720, 340, 112, 'usePedido.ts', ['pedido null = aún no se sabe: no deja cambiar', 'un cambio a la vez; si falla, recarga'], '#fff', NARANJA, 12.5)
+d.caja(45, 720, 340, 112, 'usePedido.ts', ['null = sin cargar: no deja cambiar', 'un cambio a la vez; si falla, recarga'], '#fff', NARANJA, 12.5)
 d.caja(410, 720, 255, 112, 'pedido.ts', ['cantidadAjustada', 'MAX_CANTIDAD = 20'], '#fff', NARANJA, 13)
 d.caja(690, 720, 300, 112, 'validacion.ts', ['avisos inmediatos al usuario;', 'la API vuelve a validar todo'], '#fff', NARANJA, 13)
 d.caja(1015, 720, 440, 112, 'api.ts (único acceso a la API)', ['fetch same-origin, siempre JSON', 'ErrorApi con código y mensaje; 401 → esSinSesion'], '#fff', NARANJA, 13)
@@ -182,10 +185,10 @@ def propio(k, y, txt, c=TINTA):
 def banda(y, h, txt, c=GRIS, f='#fafbfc'): d.o.insert(2, f'<rect x="15" y="{y}" width="1470" height="{h}" rx="8" fill="{f}" stroke="{c}" stroke-dasharray="4 4"/>'); d.t(28, y + 20, txt, 14, c, True, encima=True, fondo=True)
 banda(160, 205, '1 · Inicio de sesión')
 m('u', 'r', 205, 'correo y contraseña'); m('r', 'a', 230, 'POST /api/auth/login'); propio('a', 260, 'zod · límites por IP, correo y cuenta')
-m('a', 'b', 290, 'SELECT … FROM usuarios WHERE email = $1'); m('b', 'a', 315, 'password_hash', resp=True); m('a', 'r', 345, '200 · cookie pnk_sesion HttpOnly, Secure, SameSite=Strict', VERDE, True)
+m('a', 'b', 290, 'SELECT … FROM usuarios WHERE email = $1'); m('b', 'a', 315, 'password_hash', resp=True); m('a', 'r', 345, '200 · pnk_sesion (HttpOnly, Secure, Strict)', VERDE, True)
 banda(380, 245, '2 · Agregar un plato (queda guardado)')
 m('u', 'r', 425, 'Agregar'); m('r', 'a', 450, 'PUT /restaurantes/1/pedido/items/5 {cantidad: 2}'); propio('a', 480, 'cookie válida · requiereSesion · zod')
-m('a', 'b', 510, 'SELECT … FROM usuarios WHERE id = $1 AND activo'); m('a', 'b', 540, 'BEGIN · plato visible en la carta · INSERT pedido_items · COMMIT'); m('b', 'a', 570, 'platos con precio de items', resp=True); m('a', 'r', 600, '200 · pedido con el total calculado', VERDE, True)
+m('a', 'b', 510, 'SELECT … FROM usuarios WHERE id = $1 AND activo'); m('a', 'b', 540, 'BEGIN · plato en carta · INSERT pedido_items'); m('b', 'a', 570, 'platos con precio de items', resp=True); m('a', 'r', 600, '200 · pedido con el total calculado', VERDE, True)
 banda(640, 270, '3 · Rechazos, también con peticiones directas sin pasar por React (no se escribe nada)', ROJO, '#fef6f5')
 m('r', 'a', 690, 'sin cookie: GET /restaurantes/1/pedido', ROJO); m('a', 'r', 720, '401 · Debes iniciar sesión', ROJO, True)
 m('r', 'a', 755, 'PUT … {cantidad: 2, precio: 1}', ROJO); propio('a', 783, 'zod estricto: campo no permitido', ROJO); m('a', 'r', 815, '400 · Solo se puede indicar la cantidad', ROJO, True)
