@@ -139,7 +139,7 @@ export default function App() {
       </main>
 
       <footer className="pie contenedor">
-        <p>PNKSecurity · Carta digital · Desarrollo Seguro CI3064</p>
+        <p>PNKSecurity · Carta digital · Desarrollo Seguro, CI3064</p>
         <p className="pie-creditos">
           Fotos: «Spinatsuppe mit Croutons» de eat.de (
           <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>) y «Restaurant on Stromboli» de
