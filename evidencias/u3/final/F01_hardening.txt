@@ -1,0 +1,62 @@
+# Hardening leído en los servidores · 03/12/2026 15:10:47 -0300 (sin contenido de secretos)
+
+## pnk-frontend
+Sistema: Ubuntu 26.04.1 LTS
+SSH: permitrootlogin prohibit-password passwordauthentication no 
+Actualizaciones automáticas: enabled/active
+Puertos en escucha: 0.0.0.0:22 0.0.0.0:80 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 [::]:80 
+deploy: grupos=deploy users clave=L (L = sin contraseña)
+sudo de deploy: ninguno
+authorized_keys: restrict ssh-ed25519 [clave oculta];
+nginx version: nginx/1.28.3 (Ubuntu)
+
+## pnk-backend
+Sistema: Ubuntu 26.04.1 LTS
+SSH: permitrootlogin prohibit-password passwordauthentication no 
+Actualizaciones automáticas: enabled/active
+Puertos en escucha: 0.0.0.0:22 0.0.0.0:3000 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 
+deploy: grupos=deploy users clave=L (L = sin contraseña)
+sudo de deploy:     (root) NOPASSWD: /usr/bin/systemctl restart pnk-api, /usr/bin/systemctl is-active pnk-api
+authorized_keys: restrict ssh-ed25519 [clave oculta];
+UMask=0077
+CapabilityBoundingSet=
+User=pnk-api
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+→ Overall exposure level for pnk-api.service: 4.3 OK 🙂
+drwxr-xr-x root:root /etc/pnk
+-rw-r----- root:pnk-api /etc/pnk/api.env
+-rw-r----- root:deploy /etc/pnk/migracion.env
+-rw-r--r-- root:root /etc/pnk/rds-ca.pem
+v22.22.1
+
+## pnk-jenkins
+Sistema: Ubuntu 26.04.1 LTS
+SSH: permitrootlogin prohibit-password passwordauthentication no 
+Actualizaciones automáticas: enabled/active
+Puertos en escucha: 0.0.0.0:22 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 [::ffff:127.0.0.1]:8080 
+Jenkins: usuario jenkins
+-rw------- jenkins:jenkins /var/lib/jenkins/.pnk_admin
+
+## Metadatos de instancia y discos
+pnk-frontend	required	1
+pnk-jenkins	required	1
+pnk-backend	required	1
+pnk-frontend	True
+pnk-backend	True
+pnk-jenkins	True
+
+## RDS
+{
+    "publica": false,
+    "cifrada": true,
+    "respaldo_dias": 1,
+    "registros": [
+        "postgresql"
+    ],
+    "version": "18.7"
+}

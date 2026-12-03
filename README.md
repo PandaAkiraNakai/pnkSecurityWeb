@@ -106,7 +106,7 @@ Los errores siempre llegan como `{"error": "mensaje"}`, sin detalles internos de
 | Sesión firmada (HS256, 2 h) en cookie `HttpOnly`, `SameSite=Strict` y `Secure` detrás de HTTPS | `backend/src/app.ts`, `.env` |
 | Los cambios solo se aceptan como JSON (415): un formulario de otro sitio no puede enviarlos | `backend/src/app.ts` |
 | Autorización por dueño: editar o borrar un comentario ajeno responde 403, comprobado también en el `WHERE` | `backend/src/app.ts`, `backend/src/repo-pg.ts` |
-| Cabeceras de seguridad (CSP, nosniff, frame-ancestors) y `Cache-Control: no-store` | `backend/src/app.ts` (helmet) |
+| Cabeceras de seguridad (HSTS, CSP, nosniff, frame-ancestors) y `Cache-Control: no-store` en la API | `backend/src/app.ts` (helmet), `deploy/u3/servidor_frontend.sh` (Nginx) |
 | Cuenta de aplicación con permisos mínimos: solo lectura de la carta y permisos por columna en usuarios (crear con nombre, correo y hash; nada más) y comentarios | `db/migraciones/001_esquema_inicial.sql`, `004_registro_de_usuarios.sql` |
 | Migraciones con una cuenta aparte, dueña del esquema; la API no puede crear ni borrar tablas | `backend/src/migrar.ts` |
 | Restricciones en la base: claves foráneas, `CHECK` de largos, precios y puntuación, correos en minúscula | `db/migraciones/001_esquema_inicial.sql` |
@@ -131,6 +131,11 @@ muestra una advertencia). Detalle y scripts en [`deploy/u3/`](deploy/u3/README.m
 | #5 | `43dea46` | Exitosa: corrección publicada |
 
 Evidencias: `evidencias/u3/avance2/` (Jenkins) y `evidencias/u3/avance3/` (AWS y flujo por HTTPS).
+
+### Objetivo de servicio
+
+El 99 % de las consultas a `/api/health` (que comprueba también PostgreSQL) responde 200 en menos de 500 ms, sin
+contar la apertura de la conexión. Se verifica con `scripts/u3/disponibilidad.sh URL [MINUTOS]`.
 
 ## Créditos de las fotos
 

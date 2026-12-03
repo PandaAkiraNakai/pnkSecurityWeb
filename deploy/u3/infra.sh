@@ -4,6 +4,7 @@
 #
 #   deploy/u3/infra.sh            crea o completa la red, los grupos de seguridad y las EC2
 #   ADMIN_IP=1.2.3.4 deploy/u3/infra.sh   fija la IP de administración (por defecto, la IP pública actual)
+#                                 y quita las reglas de administración de IP anteriores
 #
 # Red (VPC propia 10.30.0.0/16):
 #   pnk-publica-a 10.30.1.0/24 (us-east-1a) y pnk-publica-b 10.30.2.0/24 (us-east-1b): con salida a Internet.
@@ -133,6 +134,21 @@ permitir "$SG_BACK" 3000 "$SG_ALB" "Trafico del balanceador (/api)"
 permitir "$SG_BACK" 22 "$ADMIN_IP/32" "SSH administracion"
 permitir "$SG_BACK" 22 "$SG_JENKINS" "Despliegue desde Jenkins"
 permitir "$SG_BD" 5432 "$SG_BACK" "Conexiones de la API"
+
+# Reglas de administración de otras redes: solo queda la IP actual
+limpiar_admin() { # limpiar_admin GRUPO PUERTO
+  local cidr
+  for cidr in $(aws ec2 describe-security-groups --group-ids "$1" \
+      --query "SecurityGroups[0].IpPermissions[?FromPort==\`$2\`].IpRanges[].CidrIp" --output text); do
+    [ "$cidr" = "$ADMIN_IP/32" ] && continue
+    log "Quitando la regla de administración antigua del puerto $2 en $1"
+    aws ec2 revoke-security-group-ingress --group-id "$1" --protocol tcp --port "$2" --cidr "$cidr" >/dev/null
+  done
+}
+limpiar_admin "$SG_JENKINS" 22
+limpiar_admin "$SG_FRONT" 22
+limpiar_admin "$SG_FRONT" 80
+limpiar_admin "$SG_BACK" 22
 
 # Instancias ----------------------------------------------------------------------------------
 AMI=$(aws ssm get-parameter --name "$AMI_PARAM" --query Parameter.Value --output text)

@@ -1,0 +1,60 @@
+# PostgreSQL en RDS · permisos y rechazos · 03/12/2026 15:12:18 -0300
+## Conexión de la API
+usuario pnk_app · TLS true TLSv1.3
+
+## Migraciones aplicadas
+001_esquema_inicial.sql  26/11/2026 15:36
+002_datos_prueba.sql  26/11/2026 15:36
+003_fotos_de_la_carta.sql  26/11/2026 15:36
+004_registro_de_usuarios.sql  26/11/2026 15:36
+005_pedidos.sql  03/12/2026 14:36
+006_precio_congelado.sql  03/12/2026 14:36
+
+## Atributos de las cuentas
+pnk_app super=false crea_bd=false crea_roles=false
+pnk_owner super=false crea_bd=false crea_roles=false
+
+## Permisos de pnk_app por tabla
+cartas: SELECT
+categorias: SELECT
+comentarios: DELETE, INSERT, SELECT
+direcciones: SELECT
+items: SELECT
+pedido_items: DELETE, SELECT
+pedidos: SELECT
+restaurantes: SELECT
+
+## Permisos de pnk_app por columna (INSERT y UPDATE)
+comentarios UPDATE: actualizado, texto
+pedido_items INSERT: cantidad, item_id, pedido_id
+pedido_items UPDATE: cantidad, nombre, precio
+pedidos INSERT: restaurante_id, usuario_id
+pedidos UPDATE: enviado, estado
+usuarios INSERT: email, nombre, password_hash
+usuarios UPDATE: bloqueado_hasta, intentos_fallidos
+
+## Sentencias con pnk_app, sin pasar por la API (cada una dentro de BEGIN/ROLLBACK)
+  DROP TABLE comentarios
+    → ERROR:  must be owner of table comentarios
+  CREATE TABLE prueba (id int)
+    → ERROR:  permission denied for schema public
+  UPDATE items SET precio = 1
+    → ERROR:  permission denied for table items
+  DELETE FROM pedidos
+    → ERROR:  permission denied for table pedidos
+  DELETE FROM usuarios
+    → ERROR:  permission denied for table usuarios
+  UPDATE pedidos SET usuario_id = 2 WHERE estado = 'enviado'
+    → ERROR:  permission denied for table pedidos
+  UPDATE usuarios SET password_hash = '$2b$x' WHERE id = 1
+    → ERROR:  permission denied for table usuarios
+  UPDATE usuarios SET activo = true
+    → ERROR:  permission denied for table usuarios
+  SELECT creado FROM usuarios
+    → ERROR:  permission denied for table usuarios
+  UPDATE pedido_items SET precio = 1 WHERE pedido_id = 1
+    → ERROR:  El pedido 1 ya fue enviado y no se puede modificar
+  INSERT INTO pedidos (usuario_id, restaurante_id, estado, enviado) VALUES (1, 1, 'enviado', now())
+    → ERROR:  permission denied for table pedidos
+  INSERT INTO comentarios (restaurante_id, usuario_id, texto) VALUES (1, 1, '   ')
+    → ERROR:  new row for relation "comentarios" violates check constraint "comentarios_texto_check"

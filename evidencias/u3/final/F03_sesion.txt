@@ -1,0 +1,17 @@
+# Sesión y autorización en AWS · 03/12/2026 15:12:42 -0300
+1 GET /api/auth/yo sin sesión                                 HTTP 401  {"error":"Debes iniciar sesión"}
+2 GET /api/auth/yo con cookie inventada                        HTTP 401  {"error":"Debes iniciar sesión"}
+3 GET con JWT sin firma (alg none)                             HTTP 401  {"error":"Debes iniciar sesión"}
+4 POST registro de una cuenta temporal                         HTTP 201  {"id":3,"nombre":"Cuenta Temporal","email":"temporal-1796321562@pnk.test"}
+  atributos de la cookie: set-cookie: pnk_sesion=[oculta]; Max-Age=7200; Path=/; Expires=Thu, 03 Dec 2026 20:12:45 GMT; HttpOnly; Secure; SameSite=Strict
+5 GET /api/auth/yo con la sesión                              HTTP 200  {"id":3,"nombre":"Cuenta Temporal","email":"temporal-1796321562@pnk.test"}
+6 POST registro con campo extra (activo)                       HTTP 400  {"error":"Unrecognized key: \"activo\"","detalles":[{"campo":null,"mensaje":"Unrecognized key: \"activo\""}]}
+  la cuenta se desactiva en la base (cuenta dueña): UPDATE 1
+7 GET /api/auth/yo con la MISMA cookie, cuenta desactivada     HTTP 401  {"error":"Debes iniciar sesión"}
+8 PUT pedido con la MISMA cookie, cuenta desactivada           HTTP 401  {"error":"Debes iniciar sesión"}
+  se reactiva para probar el cierre de sesión: UPDATE 1
+9 POST /api/auth/logout                                        HTTP 204  
+  respuesta: set-cookie: pnk_sesion=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Strict
+10 LIMITACIÓN: token copiado antes del logout (vence a las 2 h) HTTP 200  {"id":3,"nombre":"Cuenta Temporal","email":"temporal-1796321562@pnk.test"}
+11 POST como formulario (no JSON)                              HTTP 415  {"error":"La API solo acepta JSON"}
+  se borra la cuenta temporal: DELETE 1

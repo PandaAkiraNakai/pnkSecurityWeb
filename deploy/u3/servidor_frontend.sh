@@ -4,7 +4,7 @@
 # - Nginx sirve la versión publicada en /var/www/pnk/current (enlace simbólico a releases/<commit>),
 #   así publicar es un cambio atómico del enlace y volver a una versión anterior es otro.
 # - Usuario deploy sin sudo ni contraseña, dueño solo de /var/www/pnk; Jenkins entra con su clave.
-# - Cabeceras de seguridad, sin versión de Nginx, /healthz para el balanceador.
+# - Cabeceras de seguridad (con HSTS), sin versión de Nginx, /healthz para el balanceador.
 # - Actualizaciones de seguridad automáticas.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
@@ -34,6 +34,7 @@ fi
 
 echo "== Nginx"
 cat > /etc/nginx/snippets/pnk-cabeceras.conf <<'EOF'
+add_header Strict-Transport-Security "max-age=31536000" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header X-Frame-Options "DENY" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;

@@ -20,7 +20,7 @@ K="$HOME/.ssh/pnk-u3.pem"
 KH="$HOME/.ssh/known_hosts_pnk_u3"
 SSH_OPC=(-i "$K" -o UserKnownHostsFile="$KH" -o StrictHostKeyChecking=yes -o BatchMode=yes)
 REPO_URL="${REPO_URL:-https://github.com/PandaAkiraNakai/pnkSecurityWeb.git}"
-RAMA="${RAMA:-*/u3/avance-2}"
+RAMA="${RAMA:-*/main}"
 ADMIN_LOCAL="$HOME/.ssh/pnk-u3-jenkins-admin.txt"
 ALB_CERT="$HOME/.ssh/pnk-u3-alb/certificado.pem"
 jenkins() { ssh "${SSH_OPC[@]}" "ubuntu@$JENKINS_IP" "$@"; }
