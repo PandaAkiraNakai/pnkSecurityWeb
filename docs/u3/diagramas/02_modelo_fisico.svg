@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1635 1145" width="1635" height="1145"><defs><marker id="m1d2330" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2330"/></marker><marker id="n1d2330" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1d2330"/></marker><marker id="m5b6474" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6474"/></marker><marker id="n5b6474" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#5b6474"/></marker><marker id="m1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="n1f5fbf" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f5fbf"/></marker><marker id="mc4610a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4610a"/></marker><marker id="nc4610a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#c4610a"/></marker><marker id="m1b7f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b7f3b"/></marker><marker id="n1b7f3b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1b7f3b"/></marker><marker id="mb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="nb3261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b3261e"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><text x="30" y="40" font-family="Noto Sans, Arial, sans-serif" font-size="30.7" fill="#1d2330" text-anchor="start" font-weight="600">Modelo físico de la base pnk (PostgreSQL 18)</text>
+<text x="30" y="66" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#5b6474" text-anchor="start">Creado por db/migraciones/001 a 006 · PK clave primaria · FK clave foránea · * obligatorio · 1 y N: cardinalidad</text>
+<rect x="20" y="95" width="350" height="163" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="20" y="95" width="350" height="30" rx="8" fill="#f3f4f7" stroke="#1d2330" stroke-width="1.6"/>
+<text x="32" y="116" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">direcciones</text>
+<text x="30" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="78" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="360" y="145" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="78" y="170" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">calle*</text>
+<text x="360" y="170" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="78" y="195" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">numero*</text>
+<text x="360" y="195" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(15)</text>
+<text x="78" y="220" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">comuna*</text>
+<text x="360" y="220" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="78" y="245" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">region</text>
+<text x="360" y="245" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<rect x="20" y="315" width="350" height="293" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="20" y="315" width="350" height="30" rx="8" fill="#f3f4f7" stroke="#1d2330" stroke-width="1.6"/>
+<text x="32" y="336" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">restaurantes</text>
+<text x="30" y="365" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="78" y="365" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="360" y="365" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="78" y="390" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">rut*</text>
+<text x="360" y="390" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(12)</text>
+<text x="78" y="415" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">nombre*</text>
+<text x="360" y="415" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(200)</text>
+<text x="78" y="440" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">fono*</text>
+<text x="360" y="440" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(45)</text>
+<text x="78" y="465" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">email</text>
+<text x="360" y="465" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(254)</text>
+<text x="78" y="490" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">foto</text>
+<text x="360" y="490" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(200)</text>
+<text x="30" y="515" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="78" y="515" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">direccion_id*</text>
+<text x="360" y="515" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="78" y="540" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">creado*</text>
+<text x="360" y="540" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<text x="78" y="565" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">eliminado</text>
+<text x="360" y="565" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<line x1="20" y1="580" x2="370" y2="580" stroke="#c9ced8"/>
+<text x="32" y="599" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">UNIQUE (rut) · CHECK nombre no vacío</text>
+<rect x="435" y="95" width="350" height="213" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="435" y="95" width="350" height="30" rx="8" fill="#f3f4f7" stroke="#1d2330" stroke-width="1.6"/>
+<text x="447" y="116" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">cartas</text>
+<text x="445" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="493" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="775" y="145" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="445" y="170" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="493" y="170" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">restaurante_id*</text>
+<text x="775" y="170" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="493" y="195" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">nombre*</text>
+<text x="775" y="195" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(45)</text>
+<text x="493" y="220" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">orden</text>
+<text x="775" y="220" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="493" y="245" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">visible*</text>
+<text x="775" y="245" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">boolean</text>
+<text x="493" y="270" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">foto</text>
+<text x="775" y="270" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(200)</text>
+<text x="493" y="295" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">eliminado</text>
+<text x="775" y="295" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<rect x="435" y="375" width="350" height="188" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="435" y="375" width="350" height="30" rx="8" fill="#f3f4f7" stroke="#1d2330" stroke-width="1.6"/>
+<text x="447" y="396" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">categorias</text>
+<text x="445" y="425" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="493" y="425" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="775" y="425" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="445" y="450" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="493" y="450" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">carta_id*</text>
+<text x="775" y="450" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="493" y="475" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">nombre*</text>
+<text x="775" y="475" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="493" y="500" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">visible*</text>
+<text x="775" y="500" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">boolean</text>
+<text x="493" y="525" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">orden</text>
+<text x="775" y="525" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="493" y="550" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">eliminado</text>
+<text x="775" y="550" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<rect x="435" y="620" width="350" height="415" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="435" y="620" width="350" height="30" rx="8" fill="#f3f4f7" stroke="#1d2330" stroke-width="1.6"/>
+<text x="447" y="641" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">items</text>
+<text x="445" y="670" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="493" y="670" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="775" y="670" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="445" y="695" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="493" y="695" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">categoria_id*</text>
+<text x="775" y="695" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="493" y="720" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">nombre*</text>
+<text x="775" y="720" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="493" y="745" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">descripcion</text>
+<text x="775" y="745" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(300)</text>
+<text x="493" y="770" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">tiempo</text>
+<text x="775" y="770" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="493" y="795" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">observaciones</text>
+<text x="775" y="795" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(300)</text>
+<text x="493" y="820" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">precio*</text>
+<text x="775" y="820" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="493" y="845" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">visible*</text>
+<text x="775" y="845" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">boolean</text>
+<text x="493" y="870" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">destacado*</text>
+<text x="775" y="870" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">boolean</text>
+<text x="493" y="895" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">puntuacion*</text>
+<text x="775" y="895" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">smallint</text>
+<text x="493" y="920" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">foto</text>
+<text x="775" y="920" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(200)</text>
+<text x="493" y="945" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">orden</text>
+<text x="775" y="945" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="493" y="970" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">eliminado</text>
+<text x="775" y="970" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<line x1="435" y1="985" x2="785" y2="985" stroke="#c9ced8"/>
+<text x="447" y="1004" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK precio &gt;= 0</text>
+<text x="447" y="1026" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK puntuacion entre 0 y 5</text>
+<rect x="850" y="95" width="350" height="328" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="850" y="95" width="350" height="30" rx="8" fill="#e7eefc" stroke="#1d2330" stroke-width="1.6"/>
+<text x="862" y="116" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">pedidos</text>
+<text x="860" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="908" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="1190" y="145" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="860" y="170" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="908" y="170" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">usuario_id*</text>
+<text x="1190" y="170" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="860" y="195" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="908" y="195" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">restaurante_id*</text>
+<text x="1190" y="195" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="908" y="220" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">estado*</text>
+<text x="1190" y="220" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(10)</text>
+<text x="908" y="245" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">creado*</text>
+<text x="1190" y="245" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<text x="908" y="270" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">enviado</text>
+<text x="1190" y="270" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<line x1="850" y1="285" x2="1200" y2="285" stroke="#c9ced8"/>
+<text x="862" y="304" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK estado IN (&#x27;abierto&#x27;,&#x27;enviado&#x27;)</text>
+<text x="862" y="326" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK enviado solo si estado = &#x27;enviado&#x27;</text>
+<text x="862" y="348" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">UNIQUE (usuario_id, restaurante_id)</text>
+<text x="862" y="370" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">  WHERE estado = &#x27;abierto&#x27;</text>
+<text x="862" y="392" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">TRIGGER pedidos_enviado_inmutable</text>
+<text x="862" y="414" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">TRIGGER pedidos_envio_congelado</text>
+<rect x="850" y="570" width="350" height="259" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="850" y="570" width="350" height="30" rx="8" fill="#e7eefc" stroke="#1d2330" stroke-width="1.6"/>
+<text x="862" y="591" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">pedido_items</text>
+<text x="860" y="620" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK/FK</text>
+<text x="908" y="620" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">pedido_id*</text>
+<text x="1190" y="620" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="860" y="645" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK/FK</text>
+<text x="908" y="645" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">item_id*</text>
+<text x="1190" y="645" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="908" y="670" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">cantidad*</text>
+<text x="1190" y="670" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">smallint</text>
+<text x="908" y="695" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">nombre</text>
+<text x="1190" y="695" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="908" y="720" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">precio</text>
+<text x="1190" y="720" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<line x1="850" y1="735" x2="1200" y2="735" stroke="#c9ced8"/>
+<text x="862" y="754" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK cantidad entre 1 y 20</text>
+<text x="862" y="776" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK precio &gt;= 0</text>
+<text x="862" y="798" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK nombre y precio: ambos o ninguno</text>
+<text x="862" y="820" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">TRIGGER pedido_items_solo_abierto</text>
+<rect x="1265" y="95" width="350" height="334" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="1265" y="95" width="350" height="30" rx="8" fill="#e7eefc" stroke="#1d2330" stroke-width="1.6"/>
+<text x="1277" y="116" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">usuarios</text>
+<text x="1275" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="1323" y="145" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="1605" y="145" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="1323" y="170" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">nombre*</text>
+<text x="1605" y="170" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="1323" y="195" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">email*</text>
+<text x="1605" y="195" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(254)</text>
+<text x="1323" y="220" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">password_hash*</text>
+<text x="1605" y="220" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(100)</text>
+<text x="1323" y="245" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">activo*</text>
+<text x="1605" y="245" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">boolean</text>
+<text x="1323" y="270" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">intentos_fallidos*</text>
+<text x="1605" y="270" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">smallint</text>
+<text x="1323" y="295" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">bloqueado_hasta</text>
+<text x="1605" y="295" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<text x="1323" y="320" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">creado*</text>
+<text x="1605" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<line x1="1265" y1="335" x2="1615" y2="335" stroke="#c9ced8"/>
+<text x="1277" y="354" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">UNIQUE (email) · CHECK email en minúscula</text>
+<text x="1277" y="376" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK nombre de 2 a 60 caracteres</text>
+<text x="1277" y="398" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK password_hash LIKE &#x27;$2%&#x27; (bcrypt)</text>
+<text x="1277" y="420" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK intentos_fallidos &gt;= 0</text>
+<rect x="1265" y="570" width="350" height="218" rx="8" fill="#fff" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="1265" y="570" width="350" height="30" rx="8" fill="#e7eefc" stroke="#1d2330" stroke-width="1.6"/>
+<text x="1277" y="591" font-family="Noto Sans, Arial, sans-serif" font-size="18.9" fill="#1d2330" text-anchor="start" font-weight="600">comentarios</text>
+<text x="1275" y="620" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#b3261e" text-anchor="start" font-weight="600">PK</text>
+<text x="1323" y="620" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start" font-weight="600">id*</text>
+<text x="1605" y="620" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="1275" y="645" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="1323" y="645" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">restaurante_id*</text>
+<text x="1605" y="645" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="1275" y="670" font-family="Noto Sans, Arial, sans-serif" font-size="13.6" fill="#1f5fbf" text-anchor="start" font-weight="600">FK</text>
+<text x="1323" y="670" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">usuario_id*</text>
+<text x="1605" y="670" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">integer</text>
+<text x="1323" y="695" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">texto*</text>
+<text x="1605" y="695" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">varchar(500)</text>
+<text x="1323" y="720" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">creado*</text>
+<text x="1605" y="720" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<text x="1323" y="745" font-family="Noto Sans, Arial, sans-serif" font-size="16.5" fill="#1d2330" text-anchor="start">actualizado</text>
+<text x="1605" y="745" font-family="DejaVu Sans Mono, monospace" font-size="14.8" fill="#5b6474" text-anchor="end">timestamptz</text>
+<line x1="1265" y1="760" x2="1615" y2="760" stroke="#c9ced8"/>
+<text x="1277" y="779" font-family="Noto Sans, Arial, sans-serif" font-size="14.5" fill="#2d3442" text-anchor="start">CHECK texto de 1 a 500 caracteres</text>
+<polyline points="195,258 195,315" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="370,400 395,400 395,170 435,170" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="610,308 610,375" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="610,563 610,620" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="785,660 850,660" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="1025,423 1025,570" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="1200,170 1265,170" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="1440,429 1440,570" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="370,450 412,450 412,352 818,352 818,200 850,200" fill="none" stroke="#1d2330" stroke-width="2"/>
+<polyline points="110,608 110,1115 1440,1115 1440,788" fill="none" stroke="#1d2330" stroke-width="2"/>
+<text x="855" y="985" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#5b6474" text-anchor="start">nombre y precio se congelan al enviar (006)</text>
+<text x="855" y="1012" font-family="Noto Sans, Arial, sans-serif" font-size="15.3" fill="#5b6474" text-anchor="start">schema_migraciones registra cada archivo</text>
+<text x="212" y="280" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="212" y="308" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="382" y="393" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="422" y="163" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="627" y="330" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="627" y="368" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="627" y="585" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="627" y="613" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="798" y="653" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="836" y="653" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="1042" y="445" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="1042" y="563" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="1250" y="163" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="1214" y="163" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="1457" y="451" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="1457" y="563" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="382" y="443" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="836" y="193" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text>
+<text x="127" y="630" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">1</text>
+<text x="1457" y="812" font-family="Noto Sans, Arial, sans-serif" font-size="17.7" fill="#b3261e" text-anchor="middle" font-weight="600">N</text></svg>

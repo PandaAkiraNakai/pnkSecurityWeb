@@ -1,0 +1,129 @@
+# Pruebas automáticas y dependencias · 03/12/2026 15:13:15 -0300
+
+## backend
+
+ RUN  v5.1.2 ~/Documentos/Proyectos/pnkSecurityWeb/backend
+
+ ✓ test/api.test.ts > estado y cabeceras > GET /api/health responde ok con la versión 28ms
+ ✓ test/api.test.ts > estado y cabeceras > envía cabeceras de seguridad y oculta la tecnología 7ms
+ ✓ test/api.test.ts > estado y cabeceras > una ruta inexistente responde 404 en JSON 6ms
+ ✓ test/api.test.ts > autenticación > rechaza una contraseña incorrecta con un mensaje genérico 18ms
+ ✓ test/api.test.ts > autenticación > un correo inexistente recibe el mismo mensaje (no revela cuentas) 235ms
+ ✓ test/api.test.ts > autenticación > una cuenta inactiva no puede entrar aunque la clave sea correcta 5ms
+ ✓ test/api.test.ts > autenticación > valida el formato del login (400) y rechaza campos extra 8ms
+ ✓ test/api.test.ts > autenticación > inicia sesión con cookie HttpOnly, Secure y SameSite=Strict, sin exponer el hash 7ms
+ ✓ test/api.test.ts > autenticación > bloquea la cuenta tras 5 intentos fallidos (429), incluso con la clave correcta 219ms
+ ✓ test/api.test.ts > autenticación > una cookie alterada se trata como sin sesión 6ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > sin sesión no se puede comentar (401) y no se guarda nada 5ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > un comentario vacío se rechaza (400) y no se guarda 8ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > un comentario solo espacios se rechaza (400) y no se guarda 7ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > un comentario 501 caracteres se rechaza (400) y no se guarda 7ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > rechaza un tipo incorrecto en el texto (400) 6ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > rechaza peticiones que no son JSON (415): un formulario de otro sitio no sirve 6ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > rechaza un identificador inválido (400), por ejemplo con SQL 3ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > un comentario válido se guarda (201) y se puede volver a consultar 8ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > la lista no expone correos ni identificadores de usuario 3ms
+ ✓ test/api.test.ts > comentarios: validación y persistencia > restaurante inexistente: 404 4ms
+ ✓ test/api.test.ts > comentarios: autorización por dueño > no se puede editar el comentario de otra persona (403) y queda intacto 10ms
+ ✓ test/api.test.ts > comentarios: autorización por dueño > no se puede borrar el comentario de otra persona (403) 6ms
+ ✓ test/api.test.ts > comentarios: autorización por dueño > el dueño sí puede editar y borrar su comentario 7ms
+ ✓ test/api.test.ts > carta > lista los restaurantes para la página principal, sin datos de contacto 6ms
+ ✓ test/api.test.ts > carta > devuelve el restaurante con su carta 4ms
+ ✓ test/api.test.ts > registro de cuentas > crea la cuenta (201), guarda solo el hash y deja la sesión iniciada 216ms
+ ✓ test/api.test.ts > registro de cuentas > la cuenta nueva puede iniciar sesión y comentar 428ms
+ ✓ test/api.test.ts > registro de cuentas > un correo ya registrado responde 409 y no crea otra cuenta 204ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza contraseña corta (400) y no crea la cuenta 4ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza contraseña de más de 72 bytes (400) y no crea la cuenta 3ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza contraseña con el correo (400) y no crea la cuenta 3ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza nombre con HTML (400) y no crea la cuenta 3ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza nombre de una letra (400) y no crea la cuenta 3ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza correo inválido (400) y no crea la cuenta 3ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza campo extra para activarse o ser admin (400) y no crea la cuenta 3ms
+ ✓ test/api.test.ts > registro de cuentas > limita los registros por IP (429) 431ms
+ ✓ test/api.test.ts > registro de cuentas > los datos inválidos (400) no consumen intentos del límite 211ms
+ ✓ test/api.test.ts > registro de cuentas > rechaza el registro enviado como formulario (415) 4ms
+ ✓ test/api.test.ts > mi cuenta > GET /api/auth/yo devuelve id, nombre y correo leídos de la base 5ms
+ ✓ test/api.test.ts > mi cuenta > GET /api/auth/yo responde 401 si la cuenta se desactivó después de iniciar sesión 6ms
+ ✓ test/api.test.ts > mi cuenta > GET /api/yo/comentarios sin sesión: 401 3ms
+ ✓ test/api.test.ts > mi cuenta > GET /api/yo/comentarios devuelve solo los comentarios propios, más nuevos primero 18ms
+ ✓ test/api.test.ts > pedidos > sin sesión todas las rutas de pedidos responden 401 4ms
+ ✓ test/api.test.ts > pedidos > sin pedido abierto devuelve uno vacío 6ms
+ ✓ test/api.test.ts > pedidos > flujo completo: agregar, consultar, cambiar cantidad, quitar, enviar y el siguiente parte vacío 17ms
+ ✓ test/api.test.ts > pedidos > vaciar deja el pedido abierto sin platos (204) y el historial no muestra carritos vacíos 8ms
+ ✓ test/api.test.ts > pedidos > un plato de OTRO restaurante responde 404 y no se agrega 13ms
+ ✓ test/api.test.ts > pedidos > un plato inexistente u oculto en la carta responde 404 8ms
+ ✓ test/api.test.ts > pedidos > restaurante inexistente: 404 en todas las rutas de pedido 7ms
+ ✓ test/api.test.ts > pedidos > una cantidad 21 se rechaza (400) y no cambia el pedido 19ms
+ ✓ test/api.test.ts > pedidos > una cantidad -1 se rechaza (400) y no cambia el pedido 7ms
+ ✓ test/api.test.ts > pedidos > una cantidad 1.5 se rechaza (400) y no cambia el pedido 7ms
+ ✓ test/api.test.ts > pedidos > una cantidad "2" (texto) se rechaza (400) y no cambia el pedido 6ms
+ ✓ test/api.test.ts > pedidos > una cantidad ausente se rechaza (400) y no cambia el pedido 7ms
+ ✓ test/api.test.ts > pedidos > una cantidad nula se rechaza (400) y no cambia el pedido 7ms
+ ✓ test/api.test.ts > pedidos > identificadores inválidos en la URL: 400 7ms
+ ✓ test/api.test.ts > pedidos > el precio sale siempre de la base: un "precio" enviado por el cliente se rechaza y no altera el total 9ms
+ ✓ test/api.test.ts > pedidos > enviar un pedido vacío o inexistente responde 400 11ms
+ ✓ test/api.test.ts > pedidos > cada persona ve y modifica solo su pedido: Bruno no ve ni toca el de Alondra 17ms
+
+ Test Files  1 passed (1)
+      Tests  59 passed (59)
+   Start at  15:13:15
+   Duration  3.01s (tests 81%, import 18%, transform 1%)
+
+
+npm audit --omit=dev: found 0 vulnerabilities
+npm audit (todo): found 0 vulnerabilities
+
+## frontend
+
+ RUN  v5.1.2 ~/Documentos/Proyectos/pnkSecurityWeb/frontend
+
+ ✓ tests/rutas.test.ts > resolverRuta > la raíz es la página de inicio 2ms
+ ✓ tests/rutas.test.ts > resolverRuta > /?id=7 (QR antiguo) abre el restaurante 7 y redirige a /restaurante/7 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /index.html?id=2 también redirige al restaurante 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /index.html sin id lleva al inicio 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /index.php?id=N (QR de la versión PHP) redirige al restaurante 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /index.php sin id lleva al inicio 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /index.php?id= con un valor inválido es no encontrado 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /?id= con un valor inválido es no encontrado 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /restaurante/N con un id válido 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /restaurante/abc, /restaurante/0 y otros ids inválidos son no encontrado 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > /cuenta (con o sin barra final) es la página de la cuenta 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > cualquier otra ruta es no encontrado 0ms
+ ✓ tests/rutas.test.ts > resolverRuta > el parámetro id solo cuenta en la raíz 0ms
+ ✓ tests/rutas.test.ts > rutaRestaurante > arma la dirección canónica 0ms
+ ✓ tests/rutas.test.ts > esRutaInterna > acepta rutas del mismo sitio 0ms
+ ✓ tests/rutas.test.ts > esRutaInterna > rechaza otros dominios y esquemas 0ms
+ ✓ tests/validacion.test.ts > validarComentario > rechaza un comentario vacío 2ms
+ ✓ tests/validacion.test.ts > validarComentario > rechaza un comentario con solo espacios 0ms
+ ✓ tests/validacion.test.ts > validarComentario > acepta exactamente 500 caracteres 0ms
+ ✓ tests/validacion.test.ts > validarComentario > rechaza 501 caracteres 0ms
+ ✓ tests/validacion.test.ts > validarComentario > cuenta el largo después de quitar los espacios de los extremos 0ms
+ ✓ tests/validacion.test.ts > validarComentario > acepta un texto normal 0ms
+ ✓ tests/validacion.test.ts > formatearPrecio > usa separador de miles chileno 1ms
+ ✓ tests/validacion.test.ts > formatearPrecio > no muestra decimales 0ms
+ ✓ tests/validacion.test.ts > validarRegistro > acepta datos válidos (con tildes y ñ en el nombre) 2ms
+ ✓ tests/validacion.test.ts > validarRegistro > rechaza nombre corto o con símbolos 0ms
+ ✓ tests/validacion.test.ts > validarRegistro > rechaza correo inválido 0ms
+ ✓ tests/validacion.test.ts > validarRegistro > avisa (no corta) una contraseña pegada de más de 72 bytes 0ms
+ ✓ tests/validacion.test.ts > validarRegistro > rechaza contraseña corta, larga en bytes, con el correo o que no coincide 0ms
+ ✓ tests/validacion.test.ts > correoValido > acepta los correos que la API acepta 0ms
+ ✓ tests/validacion.test.ts > correoValido > rechaza los correos que la API rechaza (aunque tengan arroba y punto) 0ms
+ ✓ tests/validacion.test.ts > correoValido > rechaza correos de más de 254 caracteres 0ms
+ ✓ tests/validacion.test.ts > correoValido > validarRegistro usa la misma regla 0ms
+ ✓ tests/validacion.test.ts > validarLogin > pide correo y contraseña 0ms
+ ✓ tests/validacion.test.ts > validarLogin > acepta hasta 72 caracteres, igual que la API 0ms
+ ✓ tests/pedido.test.ts > pedido > un pedido vacío no tiene id, ítems ni total 3ms
+ ✓ tests/pedido.test.ts > pedido > cuenta las unidades de un plato y del pedido completo 1ms
+ ✓ tests/pedido.test.ts > pedido > las cantidades no bajan de 0 ni pasan del máximo de la API 0ms
+ ✓ tests/pedido.test.ts > pedido > nombra el estado del pedido 0ms
+ ✓ tests/pedido.test.ts > pedido > el total que entrega la API se muestra en pesos chilenos 1ms
+ ✓ tests/pedido.test.ts > textoPlatos > muestra la cantidad de platos o que la carta está en preparación 0ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  15:13:21
+   Duration  213ms (import 58%, tests 17%, transform 14%, worker 11%)
+
+
+npm audit --omit=dev: found 0 vulnerabilities
+npm audit (todo): found 0 vulnerabilities

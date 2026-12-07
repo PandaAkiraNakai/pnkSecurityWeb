@@ -1,0 +1,8 @@
+# CloudWatch · pnk-alb · 03/12/2026 de 15:15 a 16:05 (UTC-3)
+Peticiones atendidas por el balanceador: 328.0
+Peticiones al backend:                   299.0
+Errores 5xx del balanceador:             0 (sin datos: CloudWatch no publica el contador si no hubo ninguno)
+Errores 5xx del backend:                 0 (sin datos: CloudWatch no publica el contador si no hubo ninguno)
+Tiempo de respuesta del backend, p99:    0.01946436869424238 s
+Tiempo de respuesta del backend, máximo: 0.364179 s
+Destinos no sanos (máximo):              0.0

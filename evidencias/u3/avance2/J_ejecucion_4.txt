@@ -1,0 +1,187 @@
+Started by an SCM change
+Obtained Jenkinsfile from git https://github.com/PandaAkiraNakai/pnkSecurityWeb.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/jenkins/workspace/pnk-u3
+[Pipeline] {
+[Pipeline] {
+Timeout set to expire in 25 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Obtener código)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/pnk-u3/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/PandaAkiraNakai/pnkSecurityWeb.git # timeout=10
+Fetching upstream changes from https://github.com/PandaAkiraNakai/pnkSecurityWeb.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.53.0'
+ > git fetch --tags --force --progress -- https://github.com/PandaAkiraNakai/pnkSecurityWeb.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/u3/avance-2^{commit} # timeout=10
+Checking out Revision 4899470b6e5c05b1fab098350c93d6690dae3311 (refs/remotes/origin/u3/avance-2)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 4899470b6e5c05b1fab098350c93d6690dae3311 # timeout=10
+Commit message: "test: sube el máximo del comentario a 5000 (cambio a propósito para la ejecución fallida)"
+ > git rev-list --no-walk d9ee9f5d8424852fdc88ea45ab66eed3d2b8af9a # timeout=10
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ git rev-parse HEAD
+[Pipeline] sh
++ git log -1 --format=Commit %H%nAutor  %an%nFecha  %ad%nAsunto %s
+Commit 4899470b6e5c05b1fab098350c93d6690dae3311
+Autor  PandaAkiraNakai
+Fecha  Thu Dec 3 14:38:00 2026 -0300
+Asunto test: sube el máximo del comentario a 5000 (cambio a propósito para la ejecución fallida)
+[Pipeline] stage
+[Pipeline] { (Instalar)
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/backend
+[Pipeline] {
+[Pipeline] sh
++ npm ci --no-audit --no-fund
+
+added 180 packages in 3s
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/frontend
+[Pipeline] {
+[Pipeline] sh
++ npm ci --no-audit --no-fund
+
+added 51 packages in 2s
+[Pipeline] stage
+[Pipeline] { (Probar)
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/pnk-u3/backend
+[Pipeline] {
+[Pipeline] sh
++ npm run typecheck
+
+> pnksecurity-api@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
++ npm test
+
+> pnksecurity-api@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /var/lib/jenkins/workspace/pnk-u3/backend
+
+ ❯ test/api.test.ts (59 tests | 1 failed) 4271ms
+   ✓ estado y cabeceras (3)
+     ✓ GET /api/health responde ok con la versión 54ms
+     ✓ envía cabeceras de seguridad y oculta la tecnología 10ms
+     ✓ una ruta inexistente responde 404 en JSON 9ms
+   ✓ autenticación (7)
+     ✓ rechaza una contraseña incorrecta con un mensaje genérico 28ms
+     ✓ un correo inexistente recibe el mismo mensaje (no revela cuentas) 356ms
+     ✓ una cuenta inactiva no puede entrar aunque la clave sea correcta 11ms
+     ✓ valida el formato del login (400) y rechaza campos extra 18ms
+     ✓ inicia sesión con cookie HttpOnly, Secure y SameSite=Strict, sin exponer el hash 22ms
+     ✓ bloquea la cuenta tras 5 intentos fallidos (429), incluso con la clave correcta 421ms
+     ✓ una cookie alterada se trata como sin sesión 8ms
+   ❯ comentarios: validación y persistencia (10)
+     ✓ sin sesión no se puede comentar (401) y no se guarda nada 7ms
+     ✓ un comentario vacío se rechaza (400) y no se guarda 13ms
+     ✓ un comentario solo espacios se rechaza (400) y no se guarda 11ms
+     × un comentario 501 caracteres se rechaza (400) y no se guarda 26ms
+     ✓ rechaza un tipo incorrecto en el texto (400) 11ms
+     ✓ rechaza peticiones que no son JSON (415): un formulario de otro sitio no sirve 12ms
+     ✓ rechaza un identificador inválido (400), por ejemplo con SQL 5ms
+     ✓ un comentario válido se guarda (201) y se puede volver a consultar 17ms
+     ✓ la lista no expone correos ni identificadores de usuario 7ms
+     ✓ restaurante inexistente: 404 8ms
+   ✓ comentarios: autorización por dueño (3)
+     ✓ no se puede editar el comentario de otra persona (403) y queda intacto 10ms
+     ✓ no se puede borrar el comentario de otra persona (403) 10ms
+     ✓ el dueño sí puede editar y borrar su comentario 13ms
+   ✓ carta (2)
+     ✓ lista los restaurantes para la página principal, sin datos de contacto 5ms
+     ✓ devuelve el restaurante con su carta 9ms
+   ✓ registro de cuentas (13)
+     ✓ crea la cuenta (201), guarda solo el hash y deja la sesión iniciada 362ms
+     ✓ la cuenta nueva puede iniciar sesión y comentar 713ms
+     ✓ un correo ya registrado responde 409 y no crea otra cuenta 457ms
+     ✓ rechaza contraseña corta (400) y no crea la cuenta 7ms
+     ✓ rechaza contraseña de más de 72 bytes (400) y no crea la cuenta 7ms
+     ✓ rechaza contraseña con el correo (400) y no crea la cuenta 7ms
+     ✓ rechaza nombre con HTML (400) y no crea la cuenta 12ms
+     ✓ rechaza nombre de una letra (400) y no crea la cuenta 8ms
+     ✓ rechaza correo inválido (400) y no crea la cuenta 7ms
+     ✓ rechaza campo extra para activarse o ser admin (400) y no crea la cuenta 6ms
+     ✓ limita los registros por IP (429) 833ms
+     ✓ los datos inválidos (400) no consumen intentos del límite 365ms
+     ✓ rechaza el registro enviado como formulario (415) 8ms
+   ✓ mi cuenta (4)
+     ✓ GET /api/auth/yo devuelve id, nombre y correo leídos de la base 10ms
+     ✓ GET /api/auth/yo responde 401 si la cuenta se desactivó después de iniciar sesión 10ms
+     ✓ GET /api/yo/comentarios sin sesión: 401 5ms
+     ✓ GET /api/yo/comentarios devuelve solo los comentarios propios, más nuevos primero 29ms
+   ✓ pedidos (17)
+     ✓ sin sesión todas las rutas de pedidos responden 401 12ms
+     ✓ sin pedido abierto devuelve uno vacío 10ms
+     ✓ flujo completo: agregar, consultar, cambiar cantidad, quitar, enviar y el siguiente parte vacío 43ms
+     ✓ vaciar deja el pedido abierto sin platos (204) y el historial no muestra carritos vacíos 17ms
+     ✓ un plato de OTRO restaurante responde 404 y no se agrega 14ms
+     ✓ un plato inexistente u oculto en la carta responde 404 16ms
+     ✓ restaurante inexistente: 404 en todas las rutas de pedido 23ms
+     ✓ una cantidad 21 se rechaza (400) y no cambia el pedido 18ms
+     ✓ una cantidad -1 se rechaza (400) y no cambia el pedido 18ms
+     ✓ una cantidad 1.5 se rechaza (400) y no cambia el pedido 14ms
+     ✓ una cantidad "2" (texto) se rechaza (400) y no cambia el pedido 13ms
+     ✓ una cantidad ausente se rechaza (400) y no cambia el pedido 17ms
+     ✓ una cantidad nula se rechaza (400) y no cambia el pedido 15ms
+     ✓ identificadores inválidos en la URL: 400 17ms
+     ✓ el precio sale siempre de la base: un "precio" enviado por el cliente se rechaza y no altera el total 18ms
+     ✓ enviar un pedido vacío o inexistente responde 400 18ms
+     ✓ cada persona ve y modifica solo su pedido: Bruno no ve ni toca el de Alondra 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/api.test.ts > comentarios: validación y persistencia > un comentario 501 caracteres se rechaza (400) y no se guarda
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ test/api.test.ts:103:22
+    101|     const cookie = await iniciarSesion();
+    102|     const r = await request(app).post('/api/restaurantes/1/comentarios…
+    103|     expect(r.status).toBe(400);
+       |                      ^
+    104|     expect(ctx.comentarios).toHaveLength(1);
+    105|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 58 passed (59)
+   Start at  17:40:21
+   Duration  5.70s (tests 80%, import 14%, transform 6%)
+
+[Pipeline] stage
+[Pipeline] { (Construir)
+Stage "Construir" skipped due to earlier failure(s)
+[Pipeline] stage
+[Pipeline] { (Publicar backend)
+Stage "Publicar backend" skipped due to earlier failure(s)
+[Pipeline] stage
+[Pipeline] { (Publicar frontend)
+Stage "Publicar frontend" skipped due to earlier failure(s)
+[Pipeline] stage
+[Pipeline] { (Comprobar)
+Stage "Comprobar" skipped due to earlier failure(s)
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+La ejecución falló: no se publicó esta versión; el sitio conserva la anterior.
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

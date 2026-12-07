@@ -1,0 +1,44 @@
+# Avance 3 · 03/12/2026 15:12:58 -0300 · https://pnk-alb-1378545871.us-east-1.elb.amazonaws.com
+
+## D01 Estado y versión publicada
+GET /api/health                                          HTTP 200 OK  {"estado":"ok","version":"3965d153ceaf6f78e4fd8db8b66b1f3349ea4516"}
+GET /api/restaurantes                                    HTTP 200 OK  [{"id":1,"nombre":"Afríca Restobar","foto":"resto1.jpg","direccion":"Avenida Argentina 951, La Serena","platos":4},{"id":3,"nombre":"La Esquina del Sabor","foto":null,"direccion":"Peru 2255, La Serena","platos":0},{"id":4,"nombre":"La Pica de Armando","foto":
+
+## D02 Sin sesión: 401
+GET pedido sin sesión                                   HTTP 401 OK  {"error":"Debes iniciar sesión"}
+PUT plato sin sesión                                    HTTP 401 OK  {"error":"Debes iniciar sesión"}
+POST comentario sin sesión                              HTTP 401 OK  {"error":"Debes iniciar sesión"}
+
+## D03 Inicio de sesión
+POST login con clave incorrecta                          HTTP 401 OK  {"error":"Correo o contraseña incorrectos"}
+POST login Alondra                                       HTTP 200 OK  {"id":1,"nombre":"Alondra","email":"alondra@pnk.test"}
+POST login Bruno                                         HTTP 200 OK  {"id":2,"nombre":"Bruno","email":"bruno@pnk.test"}
+
+## D04 Comentario: se guarda y se vuelve a consultar
+POST comentario vacío                                   HTTP 400 OK  {"error":"Escribe un comentario","detalles":[{"campo":"texto","mensaje":"Escribe un comentario"}]}
+POST comentario de 501 caracteres                        HTTP 400 OK  {"error":"Máximo 500 caracteres","detalles":[{"campo":"texto","mensaje":"Máximo 500 caracteres"}]}
+POST comentario válido (Alondra)                        HTTP 201 OK  {"id":6,"autor":"Alondra","texto":"Comentario del avance 3 15:13:04","creado":"2026-12-03T18:13:06.361Z","propio":true}
+GET comentarios (nueva consulta)                         HTTP 200 OK  [{"id":6,"autor":"Alondra","texto":"Comentario del avance 3 15:13:04","creado":"2026-12-03T18:13:06.361Z","propio":false},{"id":4,"autor":"Alondra","texto":"Comentario desde el navegador 17:43:30","creado":"2026-12-03T17:43:38.442Z","propio":false},{"id":3,"au
+   aparece el comentario 6: 1 OK
+PUT comentario de Alondra como Bruno                     HTTP 403 OK  {"error":"No puedes modificar comentarios de otra persona"}
+DELETE comentario de Alondra como Bruno                  HTTP 403 OK  {"error":"No puedes modificar comentarios de otra persona"}
+
+## D05 Pedido: se guarda por usuario y se vuelve a consultar
+DELETE pedido (parte vacío)                             HTTP 204 OK  
+PUT con precio puesto por el cliente                     HTTP 400 OK  {"error":"Solo se puede indicar la cantidad","detalles":[{"campo":null,"mensaje":"Solo se puede indicar la cantidad"}]}
+PUT cantidad 21                                          HTTP 400 OK  {"error":"Puedes pedir hasta 20 unidades de cada plato","detalles":[{"campo":"cantidad","mensaje":"Puedes pedir hasta 20 unidades de cada plato"}]}
+PUT plato de otro restaurante                            HTTP 404 OK  {"error":"Ese plato no está disponible en este restaurante"}
+POST enviar pedido vacío                                HTTP 400 OK  {"error":"Tu pedido está vacío: agrega al menos un plato antes de enviarlo"}
+PUT 2 x Lomo a lo pobre                                  HTTP 200 OK  {"id":3,"restauranteId":1,"estado":"abierto","items":[{"itemId":5,"nombre":"Lomo a lo pobre","precio":12500,"cantidad":2,"subtotal":25000}],"total":25000}
+PUT 1 x Crema de espinacas                               HTTP 200 OK  {"id":3,"restauranteId":1,"estado":"abierto","items":[{"itemId":2,"nombre":"Crema de espinacas","precio":2000,"cantidad":1,"subtotal":2000},{"itemId":5,"nombre":"Lomo a lo pobre","precio":12500,"cantidad":2,"subtotal":25000}],"total":27000}
+GET pedido de Alondra (nueva consulta)                   HTTP 200 OK  {"id":3,"restauranteId":1,"estado":"abierto","items":[{"itemId":2,"nombre":"Crema de espinacas","precio":2000,"cantidad":1,"subtotal":2000},{"itemId":5,"nombre":"Lomo a lo pobre","precio":12500,"cantidad":2,"subtotal":25000}],"total":27000}
+   total calculado por la API: 27000 OK
+GET pedido como Bruno (no ve el de Alondra)              HTTP 200 OK  {"id":null,"restauranteId":1,"estado":"abierto","items":[],"total":0}
+   platos que ve Bruno: 0 OK
+POST enviar pedido                                       HTTP 200 OK  {"id":3,"restauranteId":1,"estado":"enviado","enviado":"2026-12-03T18:13:13.940Z","items":[{"itemId":2,"nombre":"Crema de espinacas","precio":2000,"cantidad":1,"subtotal":2000},{"itemId":5,"nombre":"Lomo a lo pobre","precio":12500,"cantidad":2,"subtotal":25000
+GET historial de Alondra                                 HTTP 200 OK  [{"id":3,"restauranteId":1,"restaurante":"Afríca Restobar","estado":"enviado","creado":"2026-12-03T18:13:11.505Z","enviado":"2026-12-03T18:13:13.940Z","total":27000,"items":[{"itemId":2,"nombre":"Crema de espinacas","precio":2000,"cantidad":1,"subtotal":2000}
+   pedido 3 en el historial, enviado: 3 enviado 27000 OK
+GET historial de Bruno                                   HTTP 200 OK  []
+   el pedido 3 no está en el de Bruno: 0 OK
+
+RESULTADO: todo respondió lo esperado

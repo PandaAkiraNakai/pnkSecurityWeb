@@ -1,0 +1,24 @@
+# Estado en AWS · 03/12/2026 14:44:41 -0300 (IP de administración ocultas)
+
+## Destinos del balanceador
+pnk-tg-frontend i-0d241034000bd194f	healthy
+pnk-tg-backend i-03899cd4ef6df1177	healthy
+
+## Listeners y reglas
+HTTPS	443	ELBSecurityPolicy-TLS13-1-2-2021-06	forward
+10	/api/*	forward
+default	None	forward
+HTTP	80	None	redirect
+default	None	redirect
+
+## RDS (estado, acceso público, cifrado, versión)
+available	False	True	18.7
+
+## Grupos de seguridad (entrada)
+[["pnk-jenkins","sg-061c048fbb5397e69",[[22,["ADMIN","ADMIN"],[]]]],["pnk-bd","sg-0725b0579a21bd7b3",[[5432,[],["sg-08e5ffeb2ed508f83"]]]],["pnk-alb","sg-064c6cffa9a344a09",[[80,["0.0.0.0/0"],[]],[443,["0.0.0.0/0"],[]]]],["pnk-backend","sg-08e5ffeb2ed508f83",[[22,["ADMIN","ADMIN"],["sg-061c048fbb5397e69"]],[3000,[],["sg-064c6cffa9a344a09"]]]],["pnk-frontend","sg-0408d9538c85c361e",[[80,["ADMIN","ADMIN"],["sg-061c048fbb5397e69","sg-064c6cffa9a344a09"]],[22,["ADMIN","ADMIN"],["sg-061c048fbb5397e69"]]]]]
+
+## Desde Internet
+RDS 5432: rc=124 (124 = sin respuesta)
+API 3000 directo: rc=124
+HTTP: 301 → https://pnk-alb-1378545871.us-east-1.elb.amazonaws.com:443/
+version.txt: 43dea466c5aaea0d853388c225ed8af0b609b057

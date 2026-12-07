@@ -1,0 +1,119 @@
+Recorrido de las páginas · 2026-11-26T18:21:11.627Z
+Navegador: Chromium sin interfaz, ventana de 1280 px · Interfaz: http://127.0.0.1:5173 · API real con PostgreSQL 18
+La franja gris de arriba en cada captura muestra la dirección del navegador; la agrega este script, no es parte de la aplicación.
+
+== Paso 1. Inicio con la lista de restaurantes
+  [OK] 4 tarjetas, igual que GET /api/restaurantes (4)
+        Afríca Restobar · 4 platos
+        La Esquina del Sabor · Carta en preparación
+        La Pica de Armando · Carta en preparación
+        Restaurant la Bahía · 1 plato
+  [OK] título de la pestaña: «Restaurantes · PNKSecurity»
+  [OK] los locales sin platos dicen «Carta en preparación»
+        captura: P01_inicio_lista_de_restaurantes.png
+
+== Paso 2. Entrar a un restaurante desde su tarjeta (sin sesión)
+  [OK] la tarjeta lleva a /restaurante/1
+  [OK] la página cambió sin recargar (history.pushState)
+  [OK] título de la pestaña: «Afríca Restobar · PNKSecurity»
+  [OK] el panel del pedido pide iniciar sesión
+  [OK] sin sesión no hay botones «Agregar»
+        captura: P02_restaurante_sin_sesion.png
+
+== Paso 3. Iniciar sesión como Alondra
+  [OK] la cabecera saluda a Alondra
+  [OK] aparece «Mi cuenta» en la navegación
+  [OK] cada plato tiene su botón «Agregar» (4)
+  [OK] el pedido parte vacío
+        captura: P03_sesion_iniciada_alondra.png
+
+== Paso 4. Agregar 2 platos y cambiar una cantidad
+        agregados «Lomo a lo pobre» y «Pisco sour» con el botón «Agregar» de la carta
+        «+» en el panel: Pisco sour pasa a 2 unidades
+  [OK] «Crema de espinacas» agregado y quitado con «−» (cantidad 0 lo saca del pedido)
+        panel: Tu pedido · 3 · Lomo a lo pobre · $12.500 c/u · − · 1 · + · $12.500 · Pisco sour · $3.500 c/u · − · 2 · + · $7.000 · Total · $19.500 · Vaciar · Enviar pedido al garzón
+  [OK] el pedido tiene 2 platos
+  [OK] la insignia cuenta 3 unidades
+  [OK] total $19.500 = 1 × $12.500 + 2 × $3.500 (precios de la base)
+  [OK] la carta muestra «En tu pedido: 2» junto al plato
+  [OK] GET /api/restaurantes/1/pedido: pedido N° 1, total 19500
+        captura: P04_pedido_con_dos_platos.png
+
+== Paso 5. Recargar la página: el pedido sigue (vive en PostgreSQL, no en el navegador)
+  [OK] después de recargar siguen los 2 platos
+  [OK] el total sigue en $19.500
+  [OK] el navegador no guarda el pedido ni el token (localStorage y sessionStorage vacíos)
+        captura: P05_pedido_sigue_tras_recargar.png
+
+== Paso 6. Enviar el pedido al garzón
+        diálogo de confirmación: «¿Enviar el pedido al garzón? Total: $19.500» → Aceptar
+        confirmación: ¡Listo! Tu pedido N° 1 fue enviado al garzón. Total: $19.500 · 26-11-2026, 3:21 p. m.
+  [OK] la confirmación muestra el N° 1 del pedido
+  [OK] la confirmación muestra el total $19.500
+  [OK] el pedido siguiente parte vacío
+  [OK] GET /api/restaurantes/1/pedido devuelve un pedido nuevo vacío (id null)
+        captura: P06_pedido_enviado_confirmacion.png
+
+== Paso 7. Mi cuenta: datos, pedido enviado y comentarios propios
+  [OK] «Mi cuenta» lleva a /cuenta
+  [OK] título de la pestaña: «Mi cuenta · PNKSecurity»
+  [OK] muestra nombre y correo (GET /api/auth/yo con email)
+  [OK] «Mis pedidos» lista el pedido N° 1
+        pedido: Pedido N° 1 · Enviado al garzón · Afríca Restobar · Enviado el 26-11-2026, 3:21 p. m. · 1 × Lomo a lo pobre · $12.500 · 2 × Pisco sour · $7.000 · Total · $19.500
+  [OK] con estado «Enviado al garzón», sus platos y su total
+  [OK] «Mis comentarios» muestra 2 comentarios, igual que GET /api/yo/comentarios
+        comentario: Afríca Restobar · 26-11-2026, 2:22 p. m. · Probé la carta nueva en React · 2:22:43 p. m.
+        comentario: Afríca Restobar · 26-11-2026, 2:21 p. m. · Comentario del avance 1 · 14:21:57 (editado)
+        captura: P07_mi_cuenta_alondra.png
+
+== Paso 8. Alondra deja un pedido sin enviar y cierra sesión
+  [OK] Alondra tiene el pedido N° 2 sin enviar con 1 plato
+        pedidos de Alondra según GET /api/yo/pedidos: 2, 1
+  [OK] al cerrar sesión desaparece «Mi cuenta»
+  [OK] y el panel vuelve a pedir iniciar sesión
+
+== Paso 9. Entrar como Bruno: no ve el pedido de Alondra
+  [OK] la cabecera saluda a Bruno
+  [OK] en el mismo restaurante su pedido está vacío: no aparece la Ensalada César de Alondra
+  [OK] GET /api/restaurantes/1/pedido con la sesión de Bruno: id null, sin platos
+        captura: P08_bruno_no_ve_el_pedido_de_alondra.png
+  [OK] Mi cuenta muestra los datos de Bruno
+  [OK] ninguno de los pedidos de Alondra (2, 1) aparece para Bruno (los suyos: ninguno)
+  [OK] sus comentarios (1) no incluyen los de Alondra
+  [OK] GET /api/pedidos/1 → 404: no existe ninguna ruta que reciba un id de pedido
+        captura: P09_mi_cuenta_bruno.png
+
+== Paso 10. Alondra vuelve: su pedido sin enviar sigue intacto y lo vacía
+  [OK] Mi cuenta lista el pedido N° 2 como «Sin enviar», con «Continuar el pedido»
+        captura: P10_mi_cuenta_alondra_pedido_sin_enviar.png
+  [OK] «Continuar el pedido» lleva a la carta con la Ensalada César que dejó (Bruno no la tocó)
+        diálogo de confirmación: «¿Quitar todos los platos de tu pedido?» → Aceptar
+  [OK] «Vaciar» deja el pedido sin platos (DELETE /api/restaurantes/1/pedido → 204)
+
+== Paso 11. Dirección antigua de los QR: /?id=2
+  [OK] /?id=2 queda en la barra como /restaurante/2
+  [OK] y muestra la carta de Restaurant la Bahía
+        captura: P11_qr_antiguo_redirige_a_restaurante_2.png
+
+== Paso 12. Restaurante inexistente: /restaurante/999
+  [OK] muestra «Restaurante no encontrado»
+  [OK] con el botón «Ir a la página principal»
+  [OK] título de la pestaña: «No encontrado · PNKSecurity»
+        captura: P12_restaurante_999_no_encontrado.png
+
+== Paso 13. Ruta inexistente: /cualquier-cosa
+  [OK] muestra «Página no encontrada»
+        captura: P13_ruta_inexistente_no_encontrado.png
+  [OK] el botón lleva a /
+
+== Paso 14. El logo de la cabecera lleva a la página principal
+  [OK] desde /restaurante/2 el logo lleva a /
+  [OK] sin recargar la página
+  [OK] el botón Atrás del navegador vuelve a /restaurante/2
+        captura: P14_logo_vuelve_al_inicio.png
+
+== Paso 15. Consola del navegador
+  [OK] sin errores de JavaScript
+  [OK] respuestas 4xx: 401 GET /api/auth/yo, 404 GET /api/restaurantes/999 (todas esperadas: /auth/yo sin sesión y los 404 buscados)
+
+RESULTADO: todas las comprobaciones pasaron
